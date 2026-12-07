@@ -1,38 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
-import { Send } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
-export function Newsletter() {
+export function NewsletterInline({ className = "", light = true }: { className?: string; light?: boolean }) {
   const [done, setDone] = useState(false);
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-      className="bg-hero relative flex flex-col items-center gap-6 overflow-hidden rounded-3xl px-8 py-10 text-white shadow-2xl shadow-brand-900/30 lg:flex-row lg:justify-between"
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        setDone(true);
+        e.currentTarget.reset();
+      }}
+      className={`flex overflow-hidden rounded-full p-1.5 ${light ? "border border-white/15 bg-white/5" : "border border-line bg-white"} ${className}`}
     >
-      <Send className="animate-float absolute left-8 top-1/2 hidden size-14 -translate-y-1/2 text-white/80 lg:block" />
-      <div className="text-center lg:ml-24 lg:text-left">
-        <p className="text-sm text-white/70">Subscribe to Our Newsletter</p>
-        <h2 className="mt-1 text-2xl font-extrabold sm:text-3xl">Get the Latest Updates</h2>
-        <p className="mt-1 text-sm text-white/70">Be the first to know about new blog posts, services and tech insights.</p>
-      </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setDone(true);
-          e.currentTarget.reset();
-        }}
-        className="flex w-full max-w-md overflow-hidden rounded-full bg-white p-1.5"
+      <input
+        type="email"
+        required
+        placeholder="your@email.com"
+        className={`min-w-0 flex-1 bg-transparent px-4 text-sm outline-none ${light ? "text-white placeholder:text-white/40" : "text-ink placeholder:text-muted"}`}
+      />
+      <button
+        aria-label="Subscribe"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-brand-500 text-white transition-transform hover:scale-105"
       >
-        <input type="email" required placeholder="Your Email Address" className="min-w-0 flex-1 bg-transparent px-4 text-sm text-navy-900 outline-none" />
-        <button className="rounded-full bg-linear-to-r from-brand-600 to-brand-500 px-6 py-2.5 text-sm font-semibold transition-transform hover:scale-105">
-          {done ? "Subscribed!" : "Subscribe"}
-        </button>
-      </form>
-    </motion.div>
+        {done ? <Check className="size-4" /> : <ArrowRight className="size-4" />}
+      </button>
+    </form>
+  );
+}
+
+export function NewsletterCard() {
+  return (
+    <div className="card-dark relative overflow-hidden p-7">
+      <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand-500/30 blur-3xl" />
+      <p className="eyebrow text-white/50">Monthly notes</p>
+      <h3 className="mt-3 text-2xl font-bold leading-tight">
+        Useful ideas, once a month. <span className="font-display text-brand-300">No spam.</span>
+      </h3>
+      <p className="mt-2 text-sm text-white/60">Engineering, product and growth notes straight from the team.</p>
+      <NewsletterInline className="mt-5" />
+    </div>
   );
 }

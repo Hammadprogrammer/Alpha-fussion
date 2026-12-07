@@ -1,38 +1,42 @@
-import Image from "next/image";
-import { Send } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { Highlight } from "@/components/ui/SectionHeading";
+import { site } from "@/lib/data";
 
 type Props = {
-  title?: string;
-  text?: string;
+  eyebrow?: string;
+  title?: React.ReactNode;
   cta?: string;
   href?: string;
+  secondary?: { label: string; href: string };
 };
 
 export function CTABanner({
-  title = "Ready to Start Your Next Project?",
-  text = "Let's turn your ideas into reality with Alpha Fussion.",
-  cta = "Get In Touch",
+  eyebrow = "Ready when you are",
+  title = <>Let&apos;s turn your ideas into reality with <Highlight>Alpha Fusion.</Highlight></>,
+  cta = "Get in touch",
   href = "/contact",
+  secondary = { label: "Talk to our team", href: `mailto:${site.email}` },
 }: Props) {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Reveal scale>
-        <div className="bg-hero relative flex flex-col items-center gap-6 overflow-hidden rounded-2xl px-6 py-9 text-center text-white shadow-2xl shadow-brand-900/30 sm:rounded-3xl sm:px-10 md:flex-row md:justify-between md:text-left lg:px-12">
-          <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
-          <div className="relative flex flex-col items-center gap-4 md:flex-row md:gap-6">
-            <span className="animate-float grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-500/20 text-cyan-glow sm:size-16">
-              <Send className="size-7 sm:size-8" />
-            </span>
-            <div>
-              <h2 className="text-[1.45rem] font-extrabold leading-tight sm:text-3xl">{title}</h2>
-              <p className="mt-2 text-sm text-white/75 sm:text-base">{text}</p>
-            </div>
+        <div className="card-accent relative flex flex-col gap-8 overflow-hidden px-7 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:px-14">
+          <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full border-[28px] border-white/10" />
+          <div className="pointer-events-none absolute -bottom-32 right-24 size-72 rounded-full border-[20px] border-white/10" />
+          <div className="relative max-w-2xl">
+            <p className="eyebrow text-white/60">{eyebrow}</p>
+            <h2 className="mt-3 text-3xl font-bold leading-[1.05] sm:text-4xl lg:text-5xl">{title}</h2>
           </div>
-          <div className="relative flex items-center gap-6">
-            <Button href={href} className="shrink-0">{cta}</Button>
-            <Image src="/logo-mark.png" alt="" width={595} height={450} className="hidden w-24 rounded-xl bg-white/90 p-2 opacity-90 lg:block" />
+          <div className="relative flex flex-wrap items-center gap-4">
+            <Button href={href} variant="light">{cta}</Button>
+            {secondary && (
+              <Link href={secondary.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 hover:text-white">
+                {secondary.label} <ArrowUpRight className="size-4" />
+              </Link>
+            )}
           </div>
         </div>
       </Reveal>

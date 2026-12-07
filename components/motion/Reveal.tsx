@@ -13,15 +13,17 @@ const offset = (d: Direction, distance = 40) => ({
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  id?: string;
   direction?: Direction;
   delay?: number;
   duration?: number;
   scale?: boolean;
 };
 
-export function Reveal({ children, className, direction = "up", delay = 0, duration = 0.7, scale }: RevealProps) {
+export function Reveal({ children, className, id, direction = "up", delay = 0, duration = 0.7, scale }: RevealProps) {
   return (
     <motion.div
+      id={id}
       className={className}
       initial={{ opacity: 0, ...offset(direction), scale: scale ? 0.92 : 1 }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}

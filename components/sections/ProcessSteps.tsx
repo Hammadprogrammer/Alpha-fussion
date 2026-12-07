@@ -1,33 +1,24 @@
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 type Step = { icon: LucideIcon; title: string; text: string };
 
-export function ProcessSteps({ steps, numbered = false, boxed = false }: { steps: Step[]; numbered?: boolean; boxed?: boolean }) {
-  const cols = steps.length > 4 ? "md:grid-cols-3 xl:grid-cols-6" : "lg:grid-cols-4";
+export function ProcessSteps({ steps, light = false }: { steps: Step[]; light?: boolean }) {
+  const cols = steps.length > 4 ? "md:grid-cols-3 xl:grid-cols-6" : "sm:grid-cols-2 lg:grid-cols-4";
   return (
-    <Stagger className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 ${cols}`} stagger={0.12}>
+    <Stagger className={`grid gap-4 ${cols}`} stagger={0.1}>
       {steps.map(({ icon: Icon, title, text }, i) => (
-        <StaggerItem key={title} className="relative">
-          <div className={`group flex h-full flex-col items-center text-center ${boxed ? "card px-3 pb-5 pt-8 sm:px-4 sm:pb-6" : ""}`}>
-            {numbered && (
-              <span className="absolute -top-3 left-1/2 grid size-7 -translate-x-1/2 place-items-center rounded-full bg-brand-500 text-xs font-bold text-white shadow-lg shadow-brand-500/40">
-                {i + 1}
+        <StaggerItem key={title} className="h-full">
+          <div className={`group flex h-full flex-col rounded-2xl border p-5 transition-colors ${light ? "border-white/10 bg-white/5 hover:bg-white/10" : "card hover:border-brand-300"}`}>
+            <div className="flex items-center justify-between">
+              <span className={`font-mono text-xs ${light ? "text-brand-300" : "text-brand-600"}`}>{String(i + 1).padStart(2, "0")}</span>
+              <span className={`grid size-9 place-items-center rounded-full ${light ? "bg-brand-500 text-white" : "bg-paper-2 text-ink group-hover:bg-navy-900 group-hover:text-white"} transition-colors`}>
+                <Icon className="size-4" />
               </span>
-            )}
-            <span className="relative grid size-14 place-items-center rounded-full border border-brand-100 bg-white text-brand-600 shadow-lg shadow-brand-500/10 transition-all duration-500 group-hover:bg-brand-600 group-hover:text-white sm:size-16">
-              <span className="absolute inset-0 rounded-full border-2 border-brand-400/40 opacity-0 group-hover:animate-pulse-ring group-hover:opacity-100" />
-              <Icon className="size-6 sm:size-7" />
-            </span>
-            <h3 className="mt-4 text-[0.95rem] font-bold text-navy-900 sm:text-base">
-              {!numbered && `${i + 1}. `}
-              {title}
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">{text}</p>
+            </div>
+            <h3 className={`mt-6 text-lg font-bold ${light ? "text-white" : "text-ink"}`}>{title}</h3>
+            <p className={`mt-1.5 text-sm leading-relaxed ${light ? "text-white/60" : "text-muted"}`}>{text}</p>
           </div>
-          {i < steps.length - 1 && (
-            <ArrowRight className={`absolute -right-5 top-10 hidden size-5 text-brand-400 ${steps.length > 4 ? "xl:block" : "lg:block"}`} />
-          )}
         </StaggerItem>
       ))}
     </Stagger>

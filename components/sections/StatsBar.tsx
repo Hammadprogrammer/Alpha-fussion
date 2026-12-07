@@ -1,23 +1,18 @@
 import { stats } from "@/lib/data";
 import { Counter } from "@/components/motion/Counter";
-import { Reveal } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
-export function StatsBar() {
+export function StatsBar({ dark = false, items = stats, className = "" }: { dark?: boolean; items?: typeof stats; className?: string }) {
   return (
-    <Reveal scale>
-      <div className="bg-hero relative grid grid-cols-2 gap-6 overflow-hidden rounded-3xl px-6 py-8 text-white shadow-2xl shadow-brand-900/30 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
-        {stats.map(({ icon: Icon, value, suffix, label }) => (
-          <div key={label} className="flex items-center justify-center gap-4">
-            <Icon className="size-9 text-brand-400" />
-            <div>
-              <p className="text-3xl font-extrabold">
-                <Counter value={value} suffix={suffix} />
-              </p>
-              <p className="text-sm text-white/70">{label}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </Reveal>
+    <Stagger className={`grid grid-cols-2 divide-x divide-y overflow-hidden rounded-2xl border sm:grid-cols-4 sm:divide-y-0 ${dark ? "divide-white/10 border-white/10 bg-white/5" : "divide-line border-line bg-white"} ${className}`} stagger={0.08}>
+      {items.map(({ value, suffix, label }) => (
+        <StaggerItem key={label} className="px-5 py-5 sm:py-6">
+          <p className={`text-3xl font-bold tracking-tight sm:text-4xl ${dark ? "text-white" : "text-ink"}`}>
+            <Counter value={value} suffix={suffix} />
+          </p>
+          <p className={`mt-1 text-xs font-medium uppercase tracking-[0.14em] ${dark ? "text-white/50" : "text-muted"}`}>{label}</p>
+        </StaggerItem>
+      ))}
+    </Stagger>
   );
 }

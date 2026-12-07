@@ -2,20 +2,17 @@
 
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, CircleCheck, Layers, Mail, MessageSquareText, Send, Settings, User, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, CircleCheck } from "lucide-react";
 import { services } from "@/lib/data";
 
 const inputCls =
-  "w-full rounded-xl border border-brand-100 bg-white py-3 pl-11 pr-4 text-sm text-navy-900 outline-none transition-all placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-100";
+  "w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none transition-all placeholder:text-muted/70 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100";
 
-function Field({ label, icon: Icon, children }: { label: string; icon: LucideIcon; children: React.ReactNode }) {
+function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-navy-900">{label}</span>
-      <span className="relative block">
-        <Icon className="pointer-events-none absolute left-4 top-3.5 size-4 text-slate-400" />
-        {children}
-      </span>
+    <label className={`block ${className}`}>
+      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</span>
+      {children}
     </label>
   );
 }
@@ -35,44 +32,66 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your Name *" icon={User}>
-          <input name="name" required placeholder="Enter your name" className={inputCls} />
+        <Field label="Full name *">
+          <input name="name" required placeholder="Jane Doe" className={inputCls} />
         </Field>
-        <Field label="Your Email *" icon={Mail}>
-          <input name="email" type="email" required placeholder="Enter your email" className={inputCls} />
+        <Field label="Email address *">
+          <input name="email" type="email" required placeholder="jane@company.com" className={inputCls} />
         </Field>
-        <Field label="Subject *" icon={Layers}>
-          <select name="subject" required defaultValue="" className={`${inputCls} appearance-none`}>
-            <option value="" disabled>Select a subject</option>
-            <option>New Project</option>
-            <option>Get a Quote</option>
-            <option>Support</option>
-            <option>Partnership</option>
-          </select>
+        <Field label="Company / Organisation">
+          <input name="company" placeholder="Acme Inc." className={inputCls} />
         </Field>
-        <Field label="Service Interest" icon={Settings}>
+        <Field label="Service of interest">
           <select name="service" defaultValue="" className={`${inputCls} appearance-none`}>
             <option value="" disabled>Select a service</option>
             {services.map((s) => (
               <option key={s.slug}>{s.title}</option>
             ))}
+            <option>Not sure yet</option>
+          </select>
+        </Field>
+        <Field label="Budget range">
+          <select name="budget" defaultValue="" className={`${inputCls} appearance-none`}>
+            <option value="" disabled>Select a range</option>
+            <option>Under $1,000</option>
+            <option>$1,000 – $5,000</option>
+            <option>$5,000 – $15,000</option>
+            <option>$15,000+</option>
+          </select>
+        </Field>
+        <Field label="Timeline">
+          <select name="timeline" defaultValue="" className={`${inputCls} appearance-none`}>
+            <option value="" disabled>When do you need it?</option>
+            <option>ASAP</option>
+            <option>1 – 3 months</option>
+            <option>3 – 6 months</option>
+            <option>Flexible</option>
           </select>
         </Field>
       </div>
-      <Field label="Your Message *" icon={MessageSquareText}>
-        <textarea name="message" required rows={4} placeholder="Tell us about your project..." className={`${inputCls} resize-y`} />
+      <Field label="Project details *">
+        <textarea name="message" required rows={5} placeholder="Tell us about your goals, audience and what success looks like..." className={`${inputCls} resize-y`} />
       </Field>
 
-      <motion.button
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
-        disabled={status === "sending"}
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-brand-600 to-brand-500 py-3.5 font-semibold text-white shadow-lg shadow-brand-500/30 disabled:opacity-70"
-      >
-        <Send className={`size-4 ${status === "sending" ? "animate-bounce" : ""}`} />
-        {status === "sending" ? "Sending..." : "Send Message"}
-        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-      </motion.button>
+      <label className="flex items-start gap-3 text-xs text-muted">
+        <input type="checkbox" required className="mt-0.5 size-4 rounded border-line accent-brand-500" />
+        I agree to be contacted about my enquiry and understand my details are handled under the privacy policy.
+      </label>
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-muted">We reply within 24 hours on business days.</p>
+        <motion.button
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          disabled={status === "sending"}
+          className="group inline-flex items-center gap-3 rounded-full bg-navy-900 py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white shadow-lg shadow-navy-900/20 disabled:opacity-70"
+        >
+          {status === "sending" ? "Sending..." : "Send message"}
+          <span className="grid size-7 place-items-center rounded-full bg-brand-500 transition-transform duration-300 group-hover:rotate-45">
+            <ArrowUpRight className="size-3.5" />
+          </span>
+        </motion.button>
+      </div>
 
       <AnimatePresence>
         {status === "sent" && (

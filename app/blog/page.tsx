@@ -1,39 +1,44 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
+import { Highlight } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/motion/Reveal";
+import { PageHero } from "@/components/sections/PageHero";
 import { BlogExplorer } from "@/components/blog/BlogExplorer";
-import { Newsletter } from "@/components/sections/Newsletter";
+import { NewsletterCard } from "@/components/sections/Newsletter";
+import { CTABanner } from "@/components/sections/CTABanner";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Expert insights on web development, mobile apps, backend engineering, AI, cloud, video editing and graphic design from the Alpha Fussion team.",
+  description: "Expert insights on web development, mobile apps, backend engineering, AI, cloud, video editing and graphic design from the Alpha Fusion team.",
 };
 
 export default function BlogPage() {
   return (
     <>
-      <section className="relative flex h-[200px] w-full items-center justify-center overflow-hidden bg-hero text-center text-white">
-        <div className="bg-grid pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-        <div className="animate-spin-slow pointer-events-none absolute -right-32 top-1/2 size-[640px] -translate-y-1/2 rounded-full border border-brand-400/20" />
-        <div className="pointer-events-none absolute -right-10 top-1/2 size-[440px] -translate-y-1/2 rounded-full border border-cyan-glow/20" />
-        <div className="relative px-4">
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Our Blog</h1>
-          <nav aria-label="Breadcrumb" className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-white sm:text-base">
-            <Link href="/" className="hover:underline">Home</Link>
-            <ChevronRight className="size-4" />
-            <span aria-current="page" className="underline decoration-2 underline-offset-4">Blog</span>
-          </nav>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Blog · Notes from the team"
+        title={<>Thinking out loud, <Highlight>building in public.</Highlight></>}
+        description="Practical notes on engineering, product and growth from the Alpha Fusion team. What we learn while shipping, written for people who build."
+        aside={<NewsletterCard />}
+      />
 
-      <Section id="articles">
+      <Section id="articles" className="pt-4">
         <BlogExplorer />
       </Section>
 
-      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <Newsletter />
-      </div>
+      <Section className="pt-0">
+        <Reveal className="card-soft flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="eyebrow text-muted">Suggest a topic</p>
+            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Have a problem worth <Highlight>writing about?</Highlight></h2>
+            <p className="mt-2 max-w-lg text-sm text-muted">Tell us what you are wrestling with. If it is useful to others we will write it up.</p>
+          </div>
+          <Button href="/contact">Talk to our team</Button>
+        </Reveal>
+      </Section>
+
+      <CTABanner />
     </>
   );
 }

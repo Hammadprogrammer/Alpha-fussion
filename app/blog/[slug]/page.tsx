@@ -3,12 +3,13 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Calendar, CircleCheck, Clock } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Calendar, Check, Clock } from "lucide-react";
 import { posts } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Highlight, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { NewsletterCard } from "@/components/sections/Newsletter";
 import { CTABanner } from "@/components/sections/CTABanner";
 
 export function generateStaticParams() {
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
 
 export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
-    <Suspense fallback={<section className="bg-hero min-h-[420px]" />}>
+    <Suspense fallback={<section className="min-h-[420px]" />}>
       <BlogPost params={params} />
     </Suspense>
   );
@@ -39,65 +40,71 @@ async function BlogPost({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
 
   return (
     <>
-      <section className="bg-hero relative overflow-hidden text-white">
-        <div className="bg-grid absolute inset-0 opacity-50" />
-        <div className="relative mx-auto max-w-4xl px-4 pb-32 pt-10 text-center sm:px-6 sm:pb-40 sm:pt-14">
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-24 -top-24 size-[520px] rounded-full bg-brand-500/15 blur-3xl" />
+        <div className="relative mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-10">
           <Reveal direction="down">
-            <Link href="/blog" className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-xs hover:bg-white/10">
-              <ArrowLeft className="size-3.5" /> Back to Blog
+            <Link href="/blog" className="eyebrow text-muted hover:text-ink">
+              <ArrowLeft className="size-3.5" /> Blog · {post.category}
             </Link>
           </Reveal>
           <Reveal delay={0.1}>
-            <span className="mt-6 inline-block rounded-full bg-brand-600 px-3 py-1 text-xs font-medium">{post.category}</span>
-            <h1 className="mt-4 text-[1.75rem] font-extrabold leading-tight sm:text-5xl">{post.title}</h1>
-            <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/70">
+            <h1 className="mt-5 text-[2.1rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">{post.title}</h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{post.excerpt}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
               <span className="flex items-center gap-1.5"><Calendar className="size-4" /> {post.date}</span>
               <span className="flex items-center gap-1.5"><Clock className="size-4" /> {post.readTime}</span>
+              <span className="flex items-center gap-2"><span className="grid size-6 place-items-center rounded-full bg-navy-900 text-[0.6rem] font-bold text-white">AF</span> Alpha Fusion Team</span>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <div className="mx-auto -mt-24 max-w-4xl px-4 sm:-mt-32 sm:px-6">
-        <Reveal scale className="relative aspect-video overflow-hidden rounded-2xl bg-white shadow-2xl shadow-brand-900/30 sm:rounded-3xl">
-          <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
+      <div className="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
+        <Reveal scale className="relative aspect-[16/8] overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
+          <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" />
         </Reveal>
-        <article className="card mt-6 p-5 text-base leading-relaxed text-slate-700 sm:mt-10 sm:p-12">
-          <p className="border-l-4 border-brand-500 pl-4 text-lg font-medium text-navy-900 sm:text-xl">{post.excerpt}</p>
+      </div>
+
+      <div className="mx-auto grid max-w-5xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_300px] lg:py-16">
+        <article className="text-base leading-relaxed text-ink/80">
           {post.body.map(({ heading, text }, i) => (
-            <Reveal key={heading} delay={i * 0.05} className="mt-8">
-              <h2 className="flex items-center gap-3 text-xl font-bold text-navy-900 sm:text-2xl">
-                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-brand-100 text-sm font-bold text-brand-600">{String(i + 1).padStart(2, "0")}</span>
+            <Reveal key={heading} delay={i * 0.04} className={i > 0 ? "mt-10" : ""}>
+              <h2 className="flex items-start gap-3 text-2xl font-bold text-ink">
+                <span className="mt-1 font-mono text-sm text-brand-600">{String(i + 1).padStart(2, "0")}</span>
                 {heading}
               </h2>
               <p className="mt-3 sm:text-lg">{text}</p>
             </Reveal>
           ))}
-          <Reveal className="mt-10 rounded-2xl bg-linear-to-br from-brand-50 to-brand-100 p-6 sm:p-8">
-            <h2 className="text-lg font-bold text-navy-900 sm:text-xl">Key Takeaways</h2>
+          <Reveal className="card-dark mt-12 p-7">
+            <p className="eyebrow text-white/50">Key takeaways</p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {post.takeaways.map((t) => (
-                <li key={t} className="flex items-start gap-2.5 text-sm font-medium text-navy-900 sm:text-base">
-                  <CircleCheck className="mt-0.5 size-5 shrink-0 fill-brand-600 text-white" />
+                <li key={t} className="flex items-start gap-2.5 text-sm font-medium">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-500"><Check className="size-3" strokeWidth={3} /></span>
                   {t}
                 </li>
               ))}
             </ul>
           </Reveal>
-          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-brand-100 pt-6 sm:flex-row sm:items-center">
-            <p className="text-sm text-slate-600">Written by <span className="font-semibold text-navy-900">Alpha Fussion Team</span></p>
-            <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-brand-600 to-brand-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30">
-              Discuss Your Project <ArrowRight className="size-4" />
-            </Link>
-          </div>
         </article>
+
+        <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
+          <NewsletterCard />
+          <div className="card p-6">
+            <p className="eyebrow text-muted">Need this done?</p>
+            <p className="mt-2 text-sm text-muted">Our team can plan, design and build it for you.</p>
+            <Link href="/contact" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-brand-600">Discuss your project <ArrowUpRight className="size-4" /></Link>
+          </div>
+        </aside>
       </div>
 
-      <Section>
-        <SectionHeading eyebrow="Keep Reading" title="Related Articles" />
-        <Stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Section className="pt-0">
+        <SectionHeading eyebrow="Keep reading" title={<>Related <Highlight>articles.</Highlight></>} />
+        <Stagger className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((p) => (
-            <StaggerItem key={p.slug}><BlogCard post={p} /></StaggerItem>
+            <StaggerItem key={p.slug} className="h-full"><BlogCard post={p} index={posts.indexOf(p)} /></StaggerItem>
           ))}
         </Stagger>
       </Section>

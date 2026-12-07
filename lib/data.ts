@@ -63,7 +63,7 @@ import {
 } from "lucide-react";
 
 export const site = {
-  name: "Alpha Fussion",
+  name: "Alpha Fusion",
   tagline: "Innovating Today, Building Tomorrow",
   email: "info@alphafusionltd.com",
   phone: "+44 7367 066235",
@@ -315,8 +315,9 @@ export const nav: NavItem[] = [
     href: "/services",
     children: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
   },
-  { label: "Our Approach", href: "/approach" },
-  { label: "About Us", href: "/about" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "About", href: "/about" },
+  { label: "Approach", href: "/approach" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
@@ -336,12 +337,48 @@ export const processSteps = [
 ];
 
 export const approachSteps = [
-  { icon: MessagesSquare, title: "Discuss", text: "We start with a detailed discussion to understand your goals." },
-  { icon: Lightbulb, title: "Plan", text: "We create a strategic plan and roadmap for your project." },
-  { icon: Palette, title: "Design", text: "Our designers craft modern and user-friendly designs." },
-  { icon: CodeXml, title: "Develop", text: "We build your solution with clean and scalable code." },
-  { icon: Bug, title: "Test", text: "We rigorously test for performance, security and quality." },
-  { icon: Rocket, title: "Launch", text: "We deploy your project and provide ongoing support." },
+  {
+    icon: MessagesSquare,
+    title: "Understand",
+    text: "Goals, users, constraints.",
+    detail: "We start by listening. A structured discovery call maps your goals, audience, existing systems and the constraints that matter, so every later decision is grounded in reality.",
+    deliverables: ["Discovery workshop", "Requirements brief", "Success metrics", "Risk register"],
+  },
+  {
+    icon: Lightbulb,
+    title: "Plan",
+    text: "Scope, roadmap, estimate.",
+    detail: "A clear plan removes surprises. We turn the brief into a phased roadmap with a fixed scope, realistic timeline and a transparent quote, so you know exactly what you are getting and when.",
+    deliverables: ["Phased roadmap", "Architecture outline", "Fixed-scope quote", "Timeline & milestones"],
+  },
+  {
+    icon: Palette,
+    title: "Design",
+    text: "Flows, wireframes, UI.",
+    detail: "Design is where the product takes shape. We move from user flows to wireframes to polished, responsive UI, validating with you at every step before a single line of production code is written.",
+    deliverables: ["User flows", "Wireframes", "High-fidelity UI", "Design system"],
+  },
+  {
+    icon: CodeXml,
+    title: "Develop",
+    text: "Clean, scalable code.",
+    detail: "Our engineers build in short, reviewable increments using modern frameworks and strict code review. You get a staging environment from week one and can watch the product grow.",
+    deliverables: ["Staging environment", "Weekly demos", "Code reviews", "Documentation"],
+  },
+  {
+    icon: Bug,
+    title: "Test",
+    text: "Performance, security, QA.",
+    detail: "Nothing ships untested. Automated tests, manual QA, performance budgets and security checks run before launch so the product is fast, stable and safe on day one.",
+    deliverables: ["Automated test suite", "Cross-device QA", "Performance audit", "Security review"],
+  },
+  {
+    icon: Rocket,
+    title: "Launch",
+    text: "Deploy, monitor, grow.",
+    detail: "We handle deployment, monitoring and handover, then stay close after launch with support plans, analytics reviews and a roadmap for the next iteration.",
+    deliverables: ["Zero-downtime deploy", "Monitoring & alerts", "Handover & training", "Support plan"],
+  },
 ];
 
 export const whyUs = [

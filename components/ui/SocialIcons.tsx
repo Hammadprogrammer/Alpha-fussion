@@ -5,15 +5,17 @@ const icons = {
   YouTube: "M23.5 6.2a3 3 0 0 0-2.12-2.13C19.5 3.56 12 3.56 12 3.56s-7.5 0-9.38.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.13c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3 3 0 0 0 2.12-2.13A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.24 3.6-6.24 3.6Z",
 };
 
-export function SocialIcons({ className = "" }: { className?: string }) {
+export function SocialIcons({ className = "", dark = false }: { className?: string; dark?: boolean }) {
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
+    <div className={`flex items-center gap-2.5 ${className}`}>
       {Object.entries(icons).map(([name, d]) => (
         <a
           key={name}
           href="#"
           aria-label={name}
-          className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-1 hover:bg-brand-500"
+          className={`grid size-9 place-items-center rounded-full border transition-all duration-300 hover:-translate-y-1 hover:border-brand-500 hover:bg-brand-500 hover:text-white ${
+            dark ? "border-line text-ink" : "border-white/15 text-white/80"
+          }`}
         >
           <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
             <path d={d} />
