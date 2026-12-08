@@ -36,7 +36,6 @@ import {
   Briefcase,
   Bug,
   ChartColumn,
-  Clock,
   Cloud,
   CodeXml,
   Gauge,
@@ -77,6 +76,7 @@ export type Service = {
   slug: string;
   title: string;
   short: string;
+  duration: string;
   description: string;
   icon: LucideIcon;
   image: string;
@@ -95,6 +95,7 @@ export const services: Service[] = [
     slug: "web-development",
     title: "Web Development",
     short: "Modern, scalable and SEO-friendly websites with Next.js, React and more.",
+    duration: "2–6 weeks",
     description:
       "Every business is unique, and so is every website we build. Using Next.js, React and Node.js, we craft business sites, landing pages, eCommerce stores and custom web apps that load fast, rank well and stay secure, with an easy dashboard to manage your content.",
     icon: CodeXml,
@@ -121,6 +122,7 @@ export const services: Service[] = [
     slug: "mobile-app-development",
     title: "Mobile App Development",
     short: "Powerful and user-friendly apps for iOS & Android.",
+    duration: "2–4 months",
     description:
       "Your business deserves an app built around your customers, not a generic template. Using React Native and Flutter, we build custom iOS and Android apps with secure logins, real-time data, push notifications and payments, and handle store publishing and support.",
     icon: Smartphone,
@@ -148,6 +150,7 @@ export const services: Service[] = [
     slug: "backend-development",
     title: "Backend Development",
     short: "Scalable and secure backend systems with .NET, Node.js & more.",
+    duration: "4–10 weeks",
     description:
       "Every business runs on data, and a strong backend keeps it secure and always available. Using .NET, Node.js, Python, PostgreSQL and MongoDB, we build custom APIs, admin panels and integrations with clean code and strong security, then scale them as you grow.",
     icon: Server,
@@ -175,6 +178,7 @@ export const services: Service[] = [
     slug: "wordpress-solutions",
     title: "WordPress Solutions",
     short: "Custom WordPress websites, themes and plugins.",
+    duration: "2–5 weeks",
     description:
       "No two businesses are the same, so we never rely on cookie-cutter templates. We build custom WordPress sites and WooCommerce stores with unique themes and tailored plugins, plus an easy dashboard, regular updates and backups to keep your site secure.",
     icon: Globe,
@@ -202,6 +206,7 @@ export const services: Service[] = [
     slug: "ai-integrations",
     title: "AI & Integrations",
     short: "Integrate AI tools and build smart solutions.",
+    duration: "3–8 weeks",
     description:
       "Build smart and automate more with custom AI code for your business. We combine modern frameworks with OpenAI and Gemini to build intelligent dashboards and automated workflows.",
     icon: Bot,
@@ -229,6 +234,7 @@ export const services: Service[] = [
     slug: "cloud-deployment",
     title: "Cloud & Deployment",
     short: "Deploy and scale your projects with Vercel, AWS & Cloudflare.",
+    duration: "1–3 weeks",
     description:
       "Your app is only as good as the infrastructure behind it. We set up CI/CD pipelines, Docker deployments and scalable hosting on Vercel, AWS and Cloudflare, with SSL, backups and 24/7 monitoring so your apps stay online, fast and cost-efficient.",
     icon: Cloud,
@@ -256,6 +262,7 @@ export const services: Service[] = [
     slug: "video-editing",
     title: "Video Editing",
     short: "Professional video editing for ads, reels, YouTube and brand stories.",
+    duration: "2–7 days",
     description:
       "Great videos tell your story in seconds. We turn raw footage into polished promos, social reels, YouTube videos and corporate films with clean cuts, color grading, motion graphics, sound design and captions, all delivered in the right format for every platform.",
     icon: Clapperboard,
@@ -283,6 +290,7 @@ export const services: Service[] = [
     slug: "graphic-design",
     title: "Graphic Design",
     short: "Logos, branding, social media posts and print designs that stand out.",
+    duration: "3–10 days",
     description:
       "Strong visuals build strong brands. We design memorable logos, complete brand identities, social media posts, banners, brochures and packaging that match your style and speak to your audience, delivered in print-ready and web-ready files for every use.",
     icon: PenTool,
@@ -386,13 +394,6 @@ export const whyUs = [
   { icon: ShieldCheck, title: "Reliable & Secure" },
   { icon: Headphones, title: "Dedicated Support" },
   { icon: Star, title: "Affordable Pricing" },
-];
-
-export const aboutReasons = [
-  { icon: Rocket, title: "Innovative Solutions" },
-  { icon: ShieldCheck, title: "Reliable & Secure" },
-  { icon: Clock, title: "On-Time Delivery" },
-  { icon: Headphones, title: "Dedicated Support" },
 ];
 
 export const values = [

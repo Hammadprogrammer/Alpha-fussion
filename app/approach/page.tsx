@@ -49,7 +49,7 @@ export default function ApproachPage() {
             title={<>What you can <Highlight>expect from us.</Highlight></>}
             description="Every project starts with goal-focused design, because your goals are our priority."
           />
-          <Reveal delay={0.1} className="card-soft mt-8 p-6">
+          <Reveal delay={0.1} className="card-soft mt-8 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">
             <p className="text-sm leading-relaxed text-muted">Our team brings fresh, creative ideas and a strategic approach where every decision has a purpose. With proven results, a collaborative process and a commitment to delivering on schedule, we give you a smarter approach with greater impact.</p>
           </Reveal>
         </div>
@@ -75,8 +75,8 @@ export default function ApproachPage() {
             <Button href="/portfolio" variant="outline">See our work</Button>
           </div>
         </div>
-        <Reveal direction="right" className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
-          <Image src="/images/team.jpg" alt="Team reviewing a project" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
+        <Reveal direction="right" className="group relative aspect-[4/3] overflow-hidden rounded-[1.75rem]">
+          <Image src="/images/team.jpg" alt="Team reviewing a project" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         </Reveal>
       </Section>
 

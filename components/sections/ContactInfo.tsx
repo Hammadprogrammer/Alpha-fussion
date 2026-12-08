@@ -15,7 +15,7 @@ export function ContactInfo() {
       {items.map(({ icon: Icon, title, value, note, href }) => (
         <StaggerItem key={title}>
           <a href={href} className="card group flex items-center gap-4 p-4 transition-colors hover:border-brand-300 sm:p-5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-paper-2 text-ink transition-colors group-hover:bg-navy-900 group-hover:text-white">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-paper-2 text-ink transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-navy-900 group-hover:text-white">
               <Icon className="size-4.5" />
             </span>
             <div className="min-w-0 flex-1">

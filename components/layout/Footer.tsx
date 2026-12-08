@@ -48,10 +48,10 @@ export function Footer() {
           ))}
         </Column>
         <Column title="Contact Us">
-          <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-cyan-glow">
-            <Mail className="size-4 text-brand-400" /> {site.email}
+          <a href={`mailto:${site.email}`} className="flex items-center gap-3 break-all transition-colors hover:text-cyan-glow">
+            <Mail className="size-4 shrink-0 text-brand-400" /> {site.email}
           </a>
-          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-cyan-glow">
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 transition-colors hover:text-cyan-glow">
             <Phone className="size-4 text-brand-400" /> {site.phone}
           </a>
           <p className="flex items-center gap-3">
@@ -60,9 +60,9 @@ export function Footer() {
         </Column>
       </div>
       <div className="relative border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/55 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center text-xs text-white/55 sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <p>© 2026 {site.name}. All rights reserved.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <Link href="#" className="hover:text-white">Privacy Policy</Link>
             <Link href="#" className="hover:text-white">Terms &amp; Conditions</Link>
             <Link href="#" className="hover:text-white">Sitemap</Link>

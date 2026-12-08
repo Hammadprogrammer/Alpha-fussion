@@ -49,8 +49,8 @@ export default function ContactPage() {
         <div>
           <SectionHeading index="01" eyebrow="Get in touch" title={<>Reach out the way that <Highlight>suits you.</Highlight></>} description="We connect with clients all around the world and make every conversation clear, friendly and focused on your goals." />
           <div className="mt-8"><ContactInfo /></div>
-          <Reveal delay={0.15} className="relative mt-4 aspect-[16/10] overflow-hidden rounded-[1.75rem]">
-            <Image src="/images/team.jpg" alt="Our team at work" fill sizes="(min-width:1024px) 480px, 100vw" className="object-cover" />
+          <Reveal delay={0.15} className="group relative mt-4 aspect-[16/10] overflow-hidden rounded-[1.75rem]">
+            <Image src="/images/team.jpg" alt="Our team at work" fill sizes="(min-width:1024px) 480px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-linear-to-t from-navy-950/70 to-transparent" />
             <div className="absolute bottom-4 left-4"><HeroBadge>We&apos;re a friendly bunch. Say hello.</HeroBadge></div>
           </Reveal>

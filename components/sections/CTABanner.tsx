@@ -23,9 +23,10 @@ export function CTABanner({
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <Reveal scale>
-        <div className="card-accent relative flex flex-col gap-8 overflow-hidden px-7 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:px-14">
-          <div className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full border-[28px] border-white/10" />
-          <div className="pointer-events-none absolute -bottom-32 right-24 size-72 rounded-full border-[20px] border-white/10" />
+        <div className="card-accent group relative flex flex-col gap-8 overflow-hidden px-6 py-10 transition-shadow duration-500 hover:shadow-2xl hover:shadow-brand-500/30 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:px-14">
+          <div className="animate-float pointer-events-none absolute -right-20 -top-24 size-72 rounded-full border-[28px] border-white/10 transition-transform duration-700 group-hover:scale-110" />
+          <div className="animate-float pointer-events-none absolute -bottom-32 right-24 size-72 rounded-full border-[20px] border-white/10 [animation-delay:-3s]" />
+          <div className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/15 to-transparent transition-transform duration-1000 group-hover:translate-x-[400%]" />
           <div className="relative max-w-2xl">
             <p className="eyebrow text-white/60">{eyebrow}</p>
             <h2 className="mt-3 text-3xl font-bold leading-[1.05] sm:text-4xl lg:text-5xl">{title}</h2>

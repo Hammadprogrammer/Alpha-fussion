@@ -180,6 +180,13 @@ p {
   text-transform: uppercase;
 }
 
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility hairline {
   border-color: var(--color-line);
 }

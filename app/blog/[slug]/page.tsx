@@ -61,8 +61,8 @@ async function BlogPost({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
       </section>
 
       <div className="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
-        <Reveal scale className="relative aspect-[16/8] overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-line">
-          <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover" />
+        <Reveal scale className="group relative aspect-[16/10] overflow-hidden sm:aspect-[16/8] rounded-[1.75rem] bg-white ring-1 ring-line">
+          <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 1000px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         </Reveal>
       </div>
 

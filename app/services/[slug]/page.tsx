@@ -104,12 +104,12 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
         <div className="grid gap-4">
           <MediaCard src={service.aboutImage ?? service.image} alt={`${service.title} illustration`} direction="right" aspect="aspect-[16/10]" illustration />
           <Reveal direction="right" delay={0.1} className="grid gap-4 sm:grid-cols-2">
-            <div className="card-dark p-6">
+            <div className="card-dark p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">
               <p className="eyebrow text-white/50">Built by engineers.</p>
               <h3 className="mt-2 text-xl font-bold">Owned by <Highlight className="text-brand-300">you.</Highlight></h3>
               <p className="mt-2 text-sm text-white/65">Clean, documented code and full repository access. No lock-in, ever.</p>
             </div>
-            <div className="card-accent p-6">
+            <div className="card-accent p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">
               <p className="eyebrow text-white/70">Not sure where to start?</p>
               <p className="mt-2 text-sm text-white/90">Book a free 30-minute consultation and we will map out the right approach for your goals.</p>
               <Link href="/contact" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline">Book a call <ArrowUpRight className="size-4" /></Link>

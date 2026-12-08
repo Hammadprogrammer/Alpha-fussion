@@ -23,12 +23,12 @@ export function BlogExplorer() {
   const visible = filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE);
 
   const chip = (active: boolean) =>
-    `rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${active ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-ink hover:border-brand-400"}`;
+    `shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${active ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-ink hover:border-brand-400"}`;
 
   return (
     <div>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           <button onClick={() => { setCategory(null); setPage(1); }} className={chip(!category)}>All</button>
           {blogCategories.map(({ name }) => (
             <button key={name} onClick={() => { setCategory(category === name ? null : name); setPage(1); }} className={chip(category === name)}>
@@ -36,7 +36,7 @@ export function BlogExplorer() {
             </button>
           ))}
         </div>
-        <label className="flex w-full items-center gap-2 rounded-full border border-line bg-white px-4 py-2 lg:w-64">
+        <label className="flex w-full shrink-0 items-center gap-2 rounded-full border border-line bg-white px-4 py-2 transition-all focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-100 lg:w-64">
           <Search className="size-4 text-muted" />
           <input
             value={query}

@@ -70,11 +70,11 @@ export function PortfolioExplorer() {
   const emptyCategory = active !== "all" && visible.length === 0 ? portfolioCategories.find((c) => c.key === active) : null;
 
   const chip = (on: boolean) =>
-    `inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${on ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-ink hover:border-brand-400"}`;
+    `inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${on ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-ink hover:border-brand-400"}`;
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         <button onClick={() => setActive("all")} className={chip(active === "all")}>
           All work <span className={`rounded-full px-1.5 text-[0.65rem] ${active === "all" ? "bg-white/15" : "bg-paper-2"}`}>{projects.length}</span>
         </button>

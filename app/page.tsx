@@ -4,6 +4,7 @@ import { ArrowUpRight, Award, Headphones, Rocket, ShieldCheck } from "lucide-rea
 import { allTechs, posts, processSteps, site, whyUs } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { Marquee } from "@/components/ui/Marquee";
 import { Highlight, SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { HeroBadge, PageHero } from "@/components/sections/PageHero";
@@ -11,7 +12,7 @@ import { StatsBar } from "@/components/sections/StatsBar";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { FeatureGrid } from "@/components/sections/FeatureGrid";
-import { TechMarquee, TechPills } from "@/components/sections/TechStack";
+import { TechMarquee } from "@/components/sections/TechStack";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { CTABanner } from "@/components/sections/CTABanner";
 
@@ -60,6 +61,8 @@ export default function HomePage() {
         }
         below={<StatsBar className="mt-4" />}
       />
+
+      <Marquee dark />
 
       <Section>
         <SectionHeading
@@ -122,13 +125,13 @@ export default function HomePage() {
           aside={<SeeAll href="/about" label="Full stack" />}
         />
         <div className="mt-10"><TechMarquee /></div>
-        <div className="mt-4"><TechPills names={allTechs.slice(0, 14)} /></div>
+        <div className="mt-4"><TechMarquee names={[...allTechs].reverse()} reverse /></div>
       </Section>
 
       <Section className="pt-0">
         <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal className="relative min-h-[360px] overflow-hidden rounded-[1.75rem]">
-            <Image src="/images/team.jpg" alt="Our team collaborating" fill sizes="(min-width:1024px) 640px, 100vw" className="object-cover" />
+          <Reveal className="group relative min-h-[360px] overflow-hidden rounded-[1.75rem]">
+            <Image src="/images/team.jpg" alt="Our team collaborating" fill sizes="(min-width:1024px) 640px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
             <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white">
               <p className="eyebrow text-white/60">Our team</p>

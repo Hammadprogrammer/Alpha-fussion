@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Marquee } from "@/components/ui/Marquee";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
         </Suspense>
         <main className="flex-1 pt-24">{children}</main>
+        <Marquee reverse />
         <Footer />
       </body>
     </html>
