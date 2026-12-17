@@ -13,8 +13,8 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CTABanner } from "@/components/sections/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Selected development, SEO and graphic design work by the Alpha Fusion team.",
+  title: { absolute: "Portfolio | Web, App & Design Projects - Alpha Fusion" },
+  description: "Selected web development, mobile app, SEO and graphic design projects by Alpha Fusion. See what we built, how it was scoped, and request industry-relevant samples.",
 };
 
 export default function PortfolioPage() {
@@ -22,8 +22,8 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Portfolio · Selected work"
-        title={<>Work that ships, <Highlight>and keeps working.</Highlight></>}
-        description="A selection of projects across development, SEO and graphic design. Every piece here was scoped, built and launched by the Alpha Fusion team with the same standard: fast, secure, and genuinely useful."
+        title={<>Our Work, and What It <Highlight>Did for the Client</Highlight></>}
+        description="A selection of projects across development, SEO and graphic design. Every one was scoped, built and shipped by the Alpha Fusion team, held to the same standard: quick, secure, and genuinely useful to the people who use it daily."
         actions={
           <>
             <Button href="#work">Browse projects</Button>
@@ -55,8 +55,8 @@ export default function PortfolioPage() {
         <SectionHeading
           index="01"
           eyebrow="The work"
-          title={<>Selected <Highlight>projects.</Highlight></>}
-          description="Filter by discipline. Development case studies are live; SEO and graphic design portfolios are being curated by their teams."
+          title={<>The <Highlight>Projects</Highlight></>}
+          description="Filter by discipline. Development case studies are live now; the SEO and graphic design portfolios are being put together by their teams."
         />
         <div className="mt-10"><PortfolioExplorer /></div>
       </Section>
@@ -68,8 +68,8 @@ export default function PortfolioPage() {
             light
             index="02"
             eyebrow="Behind every project"
-            title={<>Same process, <Highlight className="text-brand-300">every time.</Highlight></>}
-            description="Each project above went through the same four stages, so results are repeatable, not lucky."
+            title={<>Nothing Here Was <Highlight className="text-brand-300">an Accident</Highlight></>}
+            description="Each project above moved through the same four stages. That's why the results repeat instead of depending on luck."
             aside={<Button href="/approach" variant="ghost">Our approach</Button>}
           />
           <div className="mt-10"><ProcessSteps steps={processSteps} light /></div>
@@ -80,8 +80,8 @@ export default function PortfolioPage() {
         <Reveal className="card-soft flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="eyebrow text-muted">Want to see more?</p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Ask for samples relevant to <Highlight>your industry.</Highlight></h2>
-            <p className="mt-2 max-w-lg text-sm text-muted">Some of our best work is under NDA. Tell us what you are building and we will share the closest matches privately.</p>
+            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Want Something Closer to <Highlight>Your Sector?</Highlight></h2>
+            <p className="mt-2 max-w-lg text-sm text-muted">Some of our strongest work sits under NDA and never makes a public page. Tell us what you&apos;re building and we&apos;ll send the closest matches across privately.</p>
           </div>
           <Link href="/contact" className="group inline-flex items-center gap-3 rounded-full bg-navy-900 py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white">
             Request samples

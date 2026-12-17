@@ -9,8 +9,8 @@ import { NewsletterCard } from "@/components/sections/Newsletter";
 import { CTABanner } from "@/components/sections/CTABanner";
 
 export const metadata: Metadata = {
-  title: "Blog",
-  description: "Expert insights on web development, mobile apps, backend engineering, AI, cloud, video editing and graphic design from the Alpha Fusion team.",
+  title: { absolute: "Blog | Engineering, Product & Growth Notes — Alpha Fusion" },
+  description: "Practical notes on web development, mobile apps, AI and growth from the Alpha Fusion team. What we learn while shipping, written for people who build.",
 };
 
 export default function BlogPage() {
@@ -18,8 +18,8 @@ export default function BlogPage() {
     <>
       <PageHero
         eyebrow="Blog · Notes from the team"
-        title={<>Thinking out loud, <Highlight>building in public.</Highlight></>}
-        description="Practical notes on engineering, product and growth from the Alpha Fusion team. What we learn while shipping, written for people who build."
+        title={<>Notes From the Build: <Highlight>Engineering, Product and Growth</Highlight></>}
+        description="Lessons we pick up while shipping real projects, written down before we forget them. No recycled listicles, no theory borrowed from someone else's case study, just what worked, what didn't, and what we'd do differently next time. Written for people who build things."
         aside={<NewsletterCard />}
       />
 
@@ -31,8 +31,8 @@ export default function BlogPage() {
         <Reveal className="card-soft flex flex-col gap-6 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="eyebrow text-muted">Suggest a topic</p>
-            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Have a problem worth <Highlight>writing about?</Highlight></h2>
-            <p className="mt-2 max-w-lg text-sm text-muted">Tell us what you are wrestling with. If it is useful to others we will write it up.</p>
+            <h2 className="mt-2 text-2xl font-bold text-ink sm:text-3xl">Have a Problem Worth <Highlight>Writing About?</Highlight></h2>
+            <p className="mt-2 max-w-lg text-sm text-muted">Tell us what you&apos;re stuck on. If it&apos;s the kind of thing other teams run into as well, we&apos;ll research it properly and publish the answer.</p>
           </div>
           <Button href="/contact">Talk to our team</Button>
         </Reveal>

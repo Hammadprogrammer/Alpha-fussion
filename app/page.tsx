@@ -26,11 +26,13 @@ const SeeAll = ({ href, label }: { href: string; label: string }) => (
 );
 
 const teamFacts = [
-  { icon: Rocket, value: "Agile", label: "Weekly demos & sprints" },
-  { icon: ShieldCheck, value: "Secure", label: "Best practices by default" },
-  { icon: Award, value: "Quality", label: "Code reviewed, tested, documented" },
-  { icon: Headphones, value: "24/7", label: "Support after launch" },
+  { icon: Rocket, value: "Agile", label: "Regular updates and weekly project reviews." },
+  { icon: ShieldCheck, value: "Secure", label: "We follow safe and trusted methods to protect your project." },
+  { icon: Award, value: "Quality", label: "Every project is checked, tested, and improved before delivery." },
+  { icon: Headphones, value: "24/7 Support", label: "We're here to help whenever you need support after launch." },
 ];
+
+const homeSteps = processSteps.map((s, i) => ({ ...s, text: ["Share Your Vision", "Build the Right Strategy", "Turn Ideas Into Reality", "Launch & Grow"][i] }));
 
 export default function HomePage() {
   return (
@@ -38,8 +40,8 @@ export default function HomePage() {
       <PageHero
         large
         eyebrow="Full-stack IT solutions · Lahore → Worldwide"
-        title={<>Bold ideas, <br /><Highlight>beautifully</Highlight> engineered.</>}
-        description="Alpha Fusion is a full-stack technology studio. We design, build and ship websites, mobile apps, backend systems, AI integrations and cloud infrastructure that help businesses grow in the digital world."
+        title={<>Transforming Ideas into <Highlight>Powerful Digital Solutions</Highlight></>}
+        description="Alpha Fusion delivers innovative digital solutions through web development, mobile apps, AI integrations, backend systems, cloud deployment, video editing, WordPress, and graphic design, helping businesses grow, streamline operations, and build stronger digital experiences."
         image="/home.png"
         imageAlt="Alpha Fusion IT solutions: web, mobile, backend, WordPress, AI and cloud services"
         illustration
@@ -68,8 +70,8 @@ export default function HomePage() {
         <SectionHeading
           index="01"
           eyebrow="Our services"
-          title={<>Comprehensive IT solutions, <Highlight>built to last.</Highlight></>}
-          description="From the first wireframe to production monitoring, every service is delivered by one accountable team."
+          title={<>Our Digital <Highlight>Services</Highlight></>}
+          description="Explore our comprehensive range of digital services designed to build, grow, and elevate your business."
           aside={<SeeAll href="/services" label="All services" />}
         />
         <div className="mt-10"><ServicesGrid /></div>
@@ -82,11 +84,11 @@ export default function HomePage() {
             light
             index="02"
             eyebrow="How we work"
-            title={<>A clear process. <Highlight className="text-brand-300">Zero surprises.</Highlight></>}
+            title={<>Your Vision. <Highlight className="text-brand-300">Our Expertise.</Highlight></>}
             description="Four simple stages take you from idea to launch with full transparency at every step."
             aside={<Button href="/approach" variant="ghost">Our approach</Button>}
           />
-          <div className="mt-10"><ProcessSteps steps={processSteps} light /></div>
+          <div className="mt-10"><ProcessSteps steps={homeSteps} light /></div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/60">
             <p>Typical website: 2–6 weeks · Typical app: 2–4 months</p>
             <Link href="/contact" className="inline-flex items-center gap-1.5 font-semibold text-brand-300 hover:text-white">Get a timeline for your project <ArrowUpRight className="size-4" /></Link>
@@ -99,8 +101,8 @@ export default function HomePage() {
           <SectionHeading
             index="03"
             eyebrow="Why Alpha Fusion"
-            title={<>Your success is <Highlight>our mission.</Highlight></>}
-            description="Skilled engineers, a client-first mindset and a disciplined delivery process. We build solutions that are dependable today and adaptable tomorrow."
+            title={<>Your Growth. <Highlight>Our Commitment.</Highlight></>}
+            description="We combine technical expertise, creative thinking, and a client-first approach to deliver digital solutions that help businesses perform better, grow faster, and stay ahead."
           />
           <Reveal delay={0.1} className="card-dark mt-8 p-6">
             <p className="font-display text-2xl leading-snug">&ldquo;They understood our business before writing a single line of code. The result was faster, cleaner and far more scalable than we expected.&rdquo;</p>
@@ -113,15 +115,15 @@ export default function HomePage() {
             </div>
           </Reveal>
         </div>
-        <div className="lg:pt-2"><FeatureGrid items={whyUs.map((w, i) => ({ ...w, text: ["Clear milestones and committed deadlines.", "Industry best practices in every project.", "A responsive team before and after launch.", "Transparent quotes, no hidden fees."][i] }))} cols={2} /></div>
+        <div className="lg:pt-2"><FeatureGrid items={whyUs} cols={2} /></div>
       </Section>
 
       <Section className="pt-0">
         <SectionHeading
           index="04"
           eyebrow="Our technologies"
-          title={<>Powered by modern <Highlight>technologies.</Highlight></>}
-          description="We select proven, industry-leading tools for every project, ensuring performance, security and long-term maintainability."
+          title={<>Built with the Right <Highlight>Technologies.</Highlight></>}
+          description="We leverage modern frameworks, powerful platforms, and trusted tools to build fast, secure, scalable, and future-ready digital solutions."
           aside={<SeeAll href="/about" label="Full stack" />}
         />
         <div className="mt-10"><TechMarquee /></div>
@@ -135,8 +137,8 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white">
               <p className="eyebrow text-white/60">Our team</p>
-              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Ambitious teams, <Highlight className="text-brand-300">all in.</Highlight></h2>
-              <p className="mt-2 max-w-md text-sm text-white/75">Engineers, designers, cloud specialists and creators who share a passion for solving real business problems.</p>
+              <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Creative Minds. <Highlight className="text-brand-300">Skilled Professionals.</Highlight></h2>
+              <p className="mt-2 max-w-md text-sm text-white/75">Our team brings together developers, designers, and creative professionals who work together to build digital solutions and help businesses achieve their goals.</p>
             </div>
           </Reveal>
           <Stagger className="grid grid-cols-2 gap-4" stagger={0.08}>
@@ -167,8 +169,8 @@ export default function HomePage() {
       <Section className="pt-0">
         <SectionHeading
           index="05"
-          eyebrow="From the blog"
-          title={<>Ideas, insights &amp; <Highlight>practical thinking.</Highlight></>}
+          eyebrow="Our blog"
+          title={<>Fresh Ideas. <Highlight>Smarter Solutions.</Highlight></>}
           aside={<SeeAll href="/blog" label="All articles" />}
         />
         <Stagger className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>

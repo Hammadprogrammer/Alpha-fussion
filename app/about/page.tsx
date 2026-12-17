@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Eye, Mail, MapPin, Phone, Target } from "lucide-react";
-import { allTechs, site, values } from "@/lib/data";
+import { Eye, Target } from "lucide-react";
+import { allTechs, values } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Highlight, SectionHeading } from "@/components/ui/SectionHeading";
@@ -29,21 +29,11 @@ export default function AboutPage() {
             <Button href="/contact" variant="outline">Talk to our team</Button>
           </>
         }
-        aside={
-          <div className="card-dark relative overflow-hidden p-7">
-            <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand-500/30 blur-3xl" />
-            <p className="eyebrow text-white/50">At a glance</p>
-            <dl className="mt-4 divide-y divide-white/10">
-              {[["Founded", "2024"], ["Based in", "Lahore, Pakistan"], ["Clients", "UK · EU · Middle East · PK"], ["Disciplines", `8 services, ${allTechs.length}+ tools`], ["Projects", "100+ delivered"]].map(([k, v]) => (
-                <div key={k} className="flex items-center justify-between py-3 text-sm">
-                  <dt className="text-white/55">{k}</dt>
-                  <dd className="font-semibold">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <Button href="/contact" variant="accent" className="mt-5 w-full justify-between">Start a conversation</Button>
-          </div>
-        }
+        image="/a1.png"
+        imageAlt="Alpha Fusion, your trusted technology partner"
+        aspect="aspect-[1376/768]"
+        illustration
+        imageClassName="object-cover"
       />
 
       <Section className="pt-4">
@@ -135,11 +125,6 @@ export default function AboutPage() {
             <p className="eyebrow text-muted">Office</p>
             <h3 className="mt-3 text-3xl font-bold text-ink">Local roots, <Highlight>global reach.</Highlight></h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">We work with clients worldwide and adapt to your time zone for meetings and communication. Our studio is in Lahore; our work is everywhere.</p>
-            <ul className="mt-6 space-y-3 text-sm">
-              <li className="flex items-center gap-3 text-ink"><MapPin className="size-4 text-brand-600" /> {site.address}</li>
-              <li className="flex items-center gap-3 text-ink"><Mail className="size-4 text-brand-600" /> {site.email}</li>
-              <li className="flex items-center gap-3 text-ink"><Phone className="size-4 text-brand-600" /> {site.phone}</li>
-            </ul>
             <Button href="/contact" className="mt-7">Get in touch</Button>
           </Reveal>
         </div>

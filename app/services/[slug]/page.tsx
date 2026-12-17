@@ -25,7 +25,8 @@ const getService = (slug: string) => services.find((s) => s.slug === slug);
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const s = getService(slug);
-  return s ? { title: s.title, description: s.short } : {};
+  if (!s) return {};
+  return s.meta ? { title: { absolute: s.meta.title }, description: s.meta.description } : { title: s.title, description: s.short };
 }
 
 export default function ServiceDetailPage({ params }: PageProps<"/services/[slug]">) {
@@ -50,12 +51,14 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
 
   const words = service.title.split(" ");
   const last = words.pop();
+  const steps = service.steps?.map((s, i) => ({ ...s, icon: processSteps[i % processSteps.length].icon })) ?? processSteps;
+  const split = ([plain, hl]: [string, string], light = false) => <>{plain} <Highlight className={light ? "text-brand-300" : ""}>{hl}</Highlight></>;
 
   return (
     <>
       <PageHero
         eyebrow={<Link href="/services" className="inline-flex items-center gap-1.5 hover:text-ink"><ArrowLeft className="size-3.5" /> Services · {service.title}</Link>}
-        title={<>{words.join(" ")} <Highlight>{last},</Highlight> done properly.</>}
+        title={service.heroTitle ? split(service.heroTitle) : <>{words.join(" ")} <Highlight>{last},</Highlight> done properly.</>}
         description={service.heroText ?? service.short}
         actions={
           <>
@@ -71,7 +74,7 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
               <span className="eyebrow text-white/50">Engagement details</span>
             </div>
             <dl className="mt-6 divide-y divide-white/10">
-              {facts.map(([k, v]) => (
+              {(service.facts ?? facts).map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between py-3 text-sm">
                   <dt className="text-white/55">{k}</dt>
                   <dd className="font-semibold">{v}</dd>
@@ -91,8 +94,8 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
         <div>
           <SectionHeading
             index="01"
-            eyebrow="What you get"
-            title={<>The full <Highlight>picture.</Highlight></>}
+            eyebrow={service.whatEyebrow ?? "What you get"}
+            title={service.whatTitle ? split(service.whatTitle) : <>The full <Highlight>picture.</Highlight></>}
             description={service.description}
           />
           <div className="mt-6"><CheckList items={service.highlights} boxed /></div>
@@ -119,7 +122,12 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
       </Section>
 
       <Section className="pt-0">
-        <SectionHeading index="02" eyebrow="Key features" title={<>Why choose our <Highlight>{service.title.toLowerCase()}?</Highlight></>} />
+        <SectionHeading
+          index="02"
+          eyebrow="Key features"
+          title={service.featuresTitle ? split(service.featuresTitle) : <>Why choose our <Highlight>{service.title.toLowerCase()}?</Highlight></>}
+          description={service.featuresDescription}
+        />
         <div className="mt-10"><FeatureGrid items={service.features} /></div>
       </Section>
 
@@ -129,12 +137,12 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
           <SectionHeading
             light
             index="03"
-            eyebrow="How it works"
-            title={<>A simple, transparent <Highlight className="text-brand-300">route to launch.</Highlight></>}
-            description="From idea to launch we keep the process simple, clear and collaborative."
+            eyebrow={service.processEyebrow ?? "How it works"}
+            title={split(service.processTitle ?? ["A Simple, Transparent", "Route to Launch"], true)}
+            description={service.processDescription ?? "Nothing hidden, nothing rushed, and no guessing where your project stands."}
             aside={<Button href="/approach" variant="ghost">Our approach</Button>}
           />
-          <div className="mt-10"><ProcessSteps steps={processSteps} light /></div>
+          <div className="mt-10"><ProcessSteps steps={steps} light /></div>
           <div className="mt-8 grid gap-3 border-t border-white/10 pt-6 text-sm text-white/65 sm:grid-cols-3">
             {["Fixed-scope quote before we start", "Staging environment from week one", "Support plan after launch"].map((t) => (
               <p key={t} className="flex items-center gap-2"><Check className="size-4 text-brand-300" strokeWidth={3} /> {t}</p>
@@ -144,11 +152,17 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
       </section>
 
       <Section>
-        <SectionHeading index="04" eyebrow="Related services" title={<>Other ways we <Highlight>help.</Highlight></>} aside={<Button href="/services" variant="link">All services</Button>} />
+        <SectionHeading
+          index="04"
+          eyebrow={service.relatedEyebrow ?? "Related services"}
+          title={split(service.relatedTitle ?? ["Other Ways We", "Help"])}
+          description={service.relatedDescription}
+          aside={<Button href="/services" variant="link">All services</Button>}
+        />
         <div className="mt-10"><ServicesGrid compact exclude={service.slug} limit={4} /></div>
       </Section>
 
-      <CTABanner title={<>Let&apos;s build your {service.title.toLowerCase()} <Highlight>properly.</Highlight></>} cta="Start a project" />
+      <CTABanner title={service.cta ? split(service.cta) : <>Let&apos;s build your {service.title.toLowerCase()} <Highlight>properly.</Highlight></>} cta="Start a project" />
     </>
   );
 }

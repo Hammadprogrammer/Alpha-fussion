@@ -19,9 +19,9 @@ export type Project = {
 };
 
 export const portfolioCategories: { key: PortfolioCategory; label: string; icon: LucideIcon; blurb: string; owner: string }[] = [
-  { key: "development", label: "Development", icon: CodeXml, blurb: "Websites, apps, backends and integrations we have engineered.", owner: "Engineering team" },
-  { key: "seo", label: "SEO", icon: Search, blurb: "Search visibility, technical SEO and content strategy work.", owner: "SEO team" },
-  { key: "design", label: "Graphic Design", icon: PenTool, blurb: "Brand identities, social creatives, print and packaging.", owner: "Design team" },
+  { key: "development", label: "Development", icon: CodeXml, blurb: "Websites, apps and backends we engineered.", owner: "Engineering team" },
+  { key: "seo", label: "SEO", icon: Search, blurb: "Search visibility, technical fixes and strategy work.", owner: "SEO team" },
+  { key: "design", label: "Graphic Design", icon: PenTool, blurb: "Brand identities and social creative.", owner: "Design team" },
 ];
 
 /**
