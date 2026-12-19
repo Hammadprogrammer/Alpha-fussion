@@ -479,8 +479,8 @@ export const nav: NavItem[] = [
 ];
 
 export const stats = [
-  { icon: Users, value: 50, suffix: "+", label: "Happy Clients" },
-  { icon: Briefcase, value: 100, suffix: "+", label: "Projects Delivered" },
+  { icon: Users, value: 30, suffix: "+", label: "Happy Clients" },
+  { icon: Briefcase, value: 35, suffix: "+", label: "Projects Delivered" },
   { icon: Star, value: 99, suffix: "%", label: "Client Satisfaction" },
   { icon: Headphones, value: 24, suffix: "/7", label: "Support" },
 ];
