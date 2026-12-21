@@ -105,7 +105,7 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
           </div>
         </div>
         <div className="grid gap-4">
-          <MediaCard src={service.aboutImage ?? service.image} alt={`${service.title} illustration`} direction="right" aspect="aspect-[16/10]" illustration />
+          <MediaCard src={service.aboutImage ?? service.image} alt={`${service.title} illustration`} direction="right" aspect="aspect-[16/9]" />
           <Reveal direction="right" delay={0.1} className="grid gap-4 sm:grid-cols-2">
             <div className="card-dark p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">
               <p className="eyebrow text-white/50">Built by engineers.</p>

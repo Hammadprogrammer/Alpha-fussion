@@ -38,7 +38,7 @@ export const projects: Project[] = [
     category: "development",
     summary:
       "A fully responsive, SEO-ready company website built with Next.js 16, React 19 and Tailwind CSS v4. Features a service catalogue, blog with filtering, and animated UI powered by Motion.",
-    image: "/web1.png",
+    image: "/alphafusion/Gemini_Generated_Image_84749052f51db895.jpeg",
     result: "100 / 100 Lighthouse performance",
     tags: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
     year: "2026",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     category: "development",
     summary:
       "A headless WooCommerce storefront with a Next.js front end, server-side cart, Stripe checkout and an admin dashboard for inventory and orders.",
-    image: "/wrod1.png",
+    image: "/alphafusion/Gemini_Generated_Image_840d01de0a8c615e.jpeg",
     result: "2.1× faster checkout flow",
     tags: ["Next.js", "WooCommerce", "Stripe", "PostgreSQL"],
     year: "2026",
@@ -64,7 +64,7 @@ export const projects: Project[] = [
     category: "development",
     summary:
       "Cross-platform iOS and Android app for field technicians with offline job sheets, photo capture, GPS check-ins and push notifications, synced to a .NET backend.",
-    image: "/mob1.png",
+    image: "/alphafusion/Gemini_Generated_Image_a041f7aff3e804e8.jpeg",
     result: "Offline-first · 4.8★ store rating",
     tags: ["React Native", "Firebase", ".NET", "SQL Server"],
     year: "2025",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     category: "development",
     summary:
       "Multi-tenant REST and GraphQL API with role-based access, event ingestion pipeline, scheduled reports and a monitoring stack, deployed with Docker on AWS.",
-    image: "/bak1.png",
+    image: "/alphafusion/Gemini_Generated_Image_aa14a190759af21e.jpeg",
     result: "50M+ events / month",
     tags: ["Node.js", "GraphQL", "MongoDB", "Docker", "AWS"],
     year: "2025",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
     category: "development",
     summary:
       "A retrieval-augmented chatbot trained on the client's knowledge base using OpenAI and LangChain, embedded in their website and WhatsApp with human hand-off.",
-    image: "/ai1.png",
+    image: "/alphafusion/Gemini_Generated_Image_9c4061592e34cac9.jpeg",
     result: "68% of tickets auto-resolved",
     tags: ["OpenAI", "LangChain", "Python", "Next.js"],
     year: "2026",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     category: "development",
     summary:
       "Migrated a legacy PHP monolith to containerised services on AWS with GitHub Actions pipelines, Cloudflare edge caching, automated backups and zero-downtime deploys.",
-    image: "/cl1.png",
+    image: "/alphafusion/Gemini_Generated_Image_2a7fa970a666621a.jpeg",
     result: "99.98% uptime · 40% lower cost",
     tags: ["AWS", "Docker", "GitHub Actions", "Cloudflare"],
     year: "2025",

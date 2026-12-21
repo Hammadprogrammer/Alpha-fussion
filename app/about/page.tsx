@@ -29,10 +29,9 @@ export default function AboutPage() {
             <Button href="/contact" variant="outline">Talk to our team</Button>
           </>
         }
-        image="/a1.png"
-        imageAlt="Alpha Fusion, your trusted technology partner"
-        aspect="aspect-[1376/768]"
-        illustration
+        image="/alphafusion/Gemini_Generated_Image_303708ad4ac74dac.jpeg"
+        imageAlt="Alpha Fusion — You can trust us"
+        aspect="aspect-[16/9]"
         imageClassName="object-cover"
       />
 
@@ -65,6 +64,9 @@ export default function AboutPage() {
           title={<>Complex requirements, <Highlight>clean products.</Highlight></>}
         />
         <Reveal direction="right">
+          <div className="relative mb-6 aspect-[890/320] overflow-hidden rounded-2xl bg-white ring-1 ring-line">
+            <Image src="/alphafusion/Gemini_Generated_Image_a6d8eef7795fcdba.jpeg" alt="Who we are: We build brands that feel intentional, from identity to execution" fill sizes="(min-width:1024px) 580px, 100vw" className="object-cover" />
+          </div>
           <p className="text-[0.95rem] leading-relaxed text-muted sm:text-base">
             Alpha Fusion is a Lahore-based IT solutions company serving clients across the globe. Our multidisciplinary team of developers, designers and strategists works as an extension of your business, translating complex requirements into clean, intuitive and high-performing digital products.
           </p>

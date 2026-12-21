@@ -12,8 +12,8 @@ function ProjectCard({ p }: { p: Project }) {
   const linkProps = p.link ? { href: p.link, target: "_blank", rel: "noreferrer" } : {};
   return (
     <Wrapper {...linkProps} className="card group flex h-full flex-col overflow-hidden p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/15">
-      <div className={`relative aspect-[16/10] overflow-hidden rounded-2xl ${p.tone ?? "bg-paper-2"}`}>
-        <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-contain p-5 transition-transform duration-700 group-hover:scale-105" />
+      <div className={`relative aspect-[16/9] overflow-hidden rounded-2xl ring-1 ring-line/60 ${p.tone ?? "bg-paper-2"}`}>
+        <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         <span className="absolute left-3 top-3 rounded-full bg-navy-900 px-3 py-1 text-[0.7rem] font-semibold text-white">{p.year}</span>
         <span className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white text-ink opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:rotate-45">
           <ArrowUpRight className="size-4" />

@@ -117,9 +117,9 @@ export const services: Service[] = [
     description:
       "We build websites that match your business needs and make it easier to reach your customers. From business websites and landing pages to online stores and custom web applications, we focus on clean design, smooth performance, and easy website management.",
     icon: CodeXml,
-    image: "/web1.png",
-    heroImage: "/web1.png",
-    aboutImage: "/web2.png",
+    image: "/alphafusion/Gemini_Generated_Image_84749052f51db895.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_84749052f51db895.jpeg",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_c094ec7b4c624645.jpeg",
     heroTitle: ["Web Development for", "Growing Businesses"],
     heroText:
       "We create professional websites that help businesses build their online presence, connect with customers, and achieve real results. From business websites to advanced web applications, our solutions are designed around your goals.",
@@ -166,10 +166,10 @@ export const services: Service[] = [
     description:
       "Templates give you an app that looks like everyone else's. We'd rather build around your customers and the thing they came to do. React Native and Flutter let us ship to both stores from one codebase, with secure sign-in, live data, push notifications and payments wired in. Store submission, review responses and post-launch fixes are handled on our side.",
     icon: Smartphone,
-    image: "/mob1.png",
-    heroImage: "/mob1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/mob2.png",
+    image: "/alphafusion/Gemini_Generated_Image_a041f7aff3e804e8.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_a041f7aff3e804e8.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_192cea835c17b77d.jpeg",
     heroTitle: ["Mobile App Development for", "iOS and Android"],
     heroText:
       "An app earns its place on someone's home screen or it gets deleted in a week. We build the kind people keep: fast on older handsets, clear enough to use without a tutorial, and still working when the signal drops on the train. One codebase, both stores, your business sitting in your customers' pockets.",
@@ -210,10 +210,10 @@ export const services: Service[] = [
     description:
       "Every company runs on information, and the backend decides how safely and how quickly that information moves. With .NET, Node.js, Python, PostgreSQL and MongoDB we develop custom APIs, admin dashboards and third-party integrations, written cleanly, locked down properly, and built so capacity can be added later without a rebuild.",
     icon: Server,
-    image: "/bak1.png",
-    heroImage: "/bak1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/bak2.png",
+    image: "/alphafusion/Gemini_Generated_Image_aa14a190759af21e.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_aa14a190759af21e.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_aa14a190759af21e.jpeg",
     heroTitle: ["Backend Development Services for", "Fast, Secure Systems"],
     heroText:
       "The part nobody sees is the part that decides whether your product stays up. We build the APIs, databases and server logic behind your websites, apps and daily operations. Working in .NET, Node.js and Python, we deliver REST and GraphQL endpoints, well-modelled databases and microservices that keep responding when traffic climbs into the thousands.",
@@ -252,10 +252,10 @@ export const services: Service[] = [
     description:
       "A marketplace theme is designed to suit forty thousand different companies, which is a polite way of saying it suits none of them. Yours gets written around your content and nothing else. Custom plugins show up only where your business genuinely does something unusual. And once you're live, we stay on updates, backups and security, because the fastest site in the world still breaks if nobody's watching it.",
     icon: Globe,
-    image: "/wrod1.png",
-    heroImage: "/wrod1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/word2.png",
+    image: "/alphafusion/Gemini_Generated_Image_840d01de0a8c615e.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_840d01de0a8c615e.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_840d01de0a8c615e.jpeg",
     heroTitle: ["WordPress, Without the", "Plugin Graveyard"],
     heroText:
       "Every slow WordPress site has the same origin story. A theme bought in a hurry, a plugin added for one feature, then another, then eleven more, until the homepage takes six seconds to load and nobody remembers what half of them do. We build the other kind: a theme written for your brand, a handful of plugins chosen on purpose, and a dashboard where changing your opening hours takes a minute, not a support ticket.",
@@ -296,10 +296,10 @@ export const services: Service[] = [
     description:
       "Think about the work your team repeats every day: copying data between systems, answering the same enquiry, digging through folders for one file. That's where AI earns its keep. We pair OpenAI and Gemini with modern frameworks to build dashboards that surface what matters and workflows that run on their own in the background.",
     icon: Bot,
-    image: "/ai1.png",
-    heroImage: "/ai1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/ai2.png",
+    image: "/alphafusion/Gemini_Generated_Image_9c4061592e34cac9.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_9c4061592e34cac9.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_af5b2abbe7e6440a.jpeg",
     heroTitle: ["AI Integration Services That", "Solve Real Business Problems"],
     heroText:
       "Most AI projects fail because nobody asked what problem they were solving. We start there instead. Whether it's a chatbot handling the same forty questions your support team answers every week, or an assistant that pulls answers out of your own documents, we connect ChatGPT, Gemini and DeepSeek into your website or app and build around a job you actually need doing.",
@@ -339,10 +339,10 @@ export const services: Service[] = [
     description:
       "Deployment should be boring. We set up CI/CD pipelines, Docker containers and scalable hosting across Vercel, AWS and Cloudflare, then wire in SSL, automated backups and round-the-clock monitoring. Releases go out without downtime, failures get caught before your users notice, and you stop paying for capacity nobody is using.",
     icon: Cloud,
-    image: "/cl1.png",
-    heroImage: "/cl1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/cl2.png",
+    image: "/alphafusion/Gemini_Generated_Image_2a7fa970a666621a.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_2a7fa970a666621a.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_2a7fa970a666621a.jpeg",
     heroTitle: ["Cloud Deployment That Keeps You", "Online While You Sleep"],
     heroText:
       "Your application is only as dependable as the infrastructure underneath it. We handle cloud deployment on Vercel, AWS and Cloudflare, with automated CI/CD pipelines that push updates in minutes instead of evenings, auto-scaling that absorbs a traffic spike without anyone being paged, and monthly bills that stay where you budgeted them.",
@@ -383,10 +383,10 @@ export const services: Service[] = [
     description:
       "Footage sitting on a hard drive does nothing for you. We take what you've shot and shape it into promos, short-form reels, YouTube episodes and corporate films, with the cuts tightened, the colour matched, graphics animated, audio cleaned up and captions burned in. Every file comes back sized correctly for the platform it's going to.",
     icon: Clapperboard,
-    image: "/v1.png",
-    heroImage: "/v1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/v2.png",
+    image: "/alphafusion/Gemini_Generated_Image_9383aaf5fc4639cf.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_9383aaf5fc4639cf.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_9383aaf5fc4639cf.jpeg",
     heroTitle: ["Video Editing Services for Brands That", "Need to Be Watched"],
     heroText:
       "You have about two seconds before someone keeps scrolling. Our editors cut footage so those two seconds land, then hold attention for the rest. Reels, YouTube uploads, paid ads, company films: each one gets proper pacing, clean transitions, motion graphics and colour work that looks like your brand rather than a stock template.",
@@ -426,10 +426,10 @@ export const services: Service[] = [
     description:
       "Strong businesses are rarely forgettable ones. We design logos, full identity systems, social posts, banners, brochures and packaging, all tuned to your style and the people you're trying to reach. Every file comes back twice: print-ready for the printer, web-ready for the screen, so nothing has to be recreated later.",
     icon: PenTool,
-    image: "/g1.png",
-    heroImage: "/g1.png",
-    heroAspect: "aspect-[1672/941]",
-    aboutImage: "/g2.png",
+    image: "/alphafusion/Gemini_Generated_Image_34106b4e6159bdbe.jpeg",
+    heroImage: "/alphafusion/Gemini_Generated_Image_34106b4e6159bdbe.jpeg",
+    heroAspect: "aspect-[16/9]",
+    aboutImage: "/alphafusion/Gemini_Generated_Image_34106b4e6159bdbe.jpeg",
     heroTitle: ["Graphic Design That Makes Your Brand", "Worth Remembering"],
     heroText:
       "People decide how they feel about a business before they read a word of it. Our designers build the things that decision rests on: a logo that holds up at any size, a brand identity your team can actually apply, social graphics that stop a thumb mid-scroll, and marketing material that looks like it came from a company worth paying.",
@@ -633,7 +633,7 @@ export const posts: Post[] = [
     category: "Web Development",
     date: "Nov 25, 2026",
     readTime: "6 min read",
-    image: "/b1.png",
+    image: "/alphafusion/NEXT.jpg",
     body: [
       { heading: "A Faster Foundation", text: "Next.js 16 makes Turbopack the default bundler, delivering significantly faster local builds and near-instant refreshes during development. For businesses, this means shorter development cycles and quicker delivery of new features." },
       { heading: "Smarter Caching with Cache Components", text: "The new caching model gives developers precise control over which parts of a page are static and which are dynamic. Pages can be served instantly from cache while still displaying personalised or real-time content where it matters." },
@@ -649,7 +649,7 @@ export const posts: Post[] = [
     category: "AI & Technology",
     date: "Nov 22, 2026",
     readTime: "7 min read",
-    image: "/ai1.png",
+    image: "/alphafusion/Gemini_Generated_Image_9c4061592e34cac9.jpeg",
     body: [
       { heading: "Start with a Clear Business Goal", text: "Successful AI projects begin with a specific problem, not a technology. Identify a repetitive task, a common customer question or a slow internal process, and measure how much time or cost it currently consumes." },
       { heading: "Choose the Right Model", text: "Platforms such as OpenAI, Google Gemini and DeepSeek each offer different strengths in reasoning, speed and pricing. We evaluate models against your real data to find the best balance of quality and cost." },
@@ -665,7 +665,7 @@ export const posts: Post[] = [
     category: "Mobile Apps",
     date: "Nov 19, 2026",
     readTime: "6 min read",
-    image: "/mob1.png",
+    image: "/alphafusion/Gemini_Generated_Image_192cea835c17b77d.jpeg",
     body: [
       { heading: "One Codebase, Two Platforms", text: "Both React Native and Flutter allow a single team to build and maintain apps for iOS and Android, reducing development cost and keeping features consistent across devices." },
       { heading: "React Native Strengths", text: "React Native uses JavaScript and TypeScript, making it a natural choice for teams already working with React on the web. Its large ecosystem and native modules make integrations fast and flexible." },
@@ -681,7 +681,7 @@ export const posts: Post[] = [
     category: "Backend Development",
     date: "Nov 16, 2026",
     readTime: "7 min read",
-    image: "/bak1.png",
+    image: "/alphafusion/Gemini_Generated_Image_aa14a190759af21e.jpeg",
     body: [
       { heading: "Design for Growth from Day One", text: "A scalable backend starts with a clean, modular architecture. Separating business logic, data access and external integrations makes it easier to optimise and scale individual parts of the system." },
       { heading: "Choose the Right Database Strategy", text: "Relational databases such as SQL Server and PostgreSQL provide strong consistency, while MongoDB offers flexibility for evolving data. Proper indexing and query optimisation often deliver the biggest performance gains." },
@@ -697,7 +697,7 @@ export const posts: Post[] = [
     category: "WordPress",
     date: "Nov 13, 2026",
     readTime: "5 min read",
-    image: "/wrod1.png",
+    image: "/alphafusion/Gemini_Generated_Image_840d01de0a8c615e.jpeg",
     body: [
       { heading: "Security and Backups", text: "A reliable security plugin with firewall protection and malware scanning, combined with automated off-site backups, is the foundation of every professional WordPress website." },
       { heading: "Performance and Caching", text: "Caching, image optimisation and script minification plugins dramatically improve load times, which directly influences user experience, conversions and search rankings." },
@@ -713,7 +713,7 @@ export const posts: Post[] = [
     category: "Cloud & DevOps",
     date: "Nov 10, 2026",
     readTime: "6 min read",
-    image: "/cl1.png",
+    image: "/alphafusion/Gemini_Generated_Image_2a7fa970a666621a.jpeg",
     body: [
       { heading: "Connect Your Repository", text: "Linking your GitHub repository to Vercel enables automatic deployments. Every pull request receives its own preview URL, allowing stakeholders to review changes before they go live." },
       { heading: "Configure Environments", text: "Environment variables, secrets and build settings are managed separately for development, preview and production, keeping sensitive credentials secure and configuration consistent." },
@@ -729,7 +729,7 @@ export const posts: Post[] = [
     category: "Video Editing",
     date: "Nov 07, 2026",
     readTime: "5 min read",
-    image: "/v1.png",
+    image: "/alphafusion/Gemini_Generated_Image_9383aaf5fc4639cf.jpeg",
     body: [
       { heading: "Video Drives Engagement", text: "Video remains the most engaging content format across social media, websites and advertising. Well-edited videos capture attention quickly and communicate your message clearly." },
       { heading: "A Structured Editing Process", text: "Professional editing combines storytelling, pacing, colour grading, sound design and motion graphics. Tools such as Premiere Pro, After Effects and DaVinci Resolve enable cinematic results." },
@@ -745,7 +745,7 @@ export const posts: Post[] = [
     category: "Graphic Design",
     date: "Nov 04, 2026",
     readTime: "5 min read",
-    image: "/g1.png",
+    image: "/alphafusion/Gemini_Generated_Image_34106b4e6159bdbe.jpeg",
     body: [
       { heading: "More Than a Logo", text: "A brand identity includes your logo, colour palette, typography, imagery and tone. Together, these elements create a recognisable and memorable experience across every touchpoint." },
       { heading: "Design with Purpose", text: "Every design decision should reflect your values and appeal to your target audience. Research and strategy ensure your visuals communicate the right message." },
@@ -761,7 +761,7 @@ export const posts: Post[] = [
     category: "Business Growth",
     date: "Nov 01, 2026",
     readTime: "5 min read",
-    image: "/web2.png",
+    image: "/alphafusion/Gemini_Generated_Image_84749052f51db895.jpeg",
     body: [
       { heading: "Your First Impression", text: "For most customers, your website is the first interaction with your brand. A modern, professional design builds credibility within seconds and encourages visitors to explore further." },
       { heading: "Speed and Mobile Experience", text: "Fast load times and a seamless mobile experience reduce bounce rates and increase conversions. Search engines also reward performance with higher visibility." },
@@ -777,7 +777,7 @@ export const posts: Post[] = [
     category: "Web Development",
     date: "Oct 29, 2026",
     readTime: "6 min read",
-    image: "/cl4.png",
+    image: "/alphafusion/Gemini_Generated_Image_af5b2abbe7e6440a.jpeg",
     body: [
       { heading: "Security by Design", text: "Security should be considered from the very first planning session, not added at the end. Threat modelling helps identify risks early, when they are easiest and cheapest to address." },
       { heading: "Validate and Sanitise Input", text: "All user input must be validated on the server. Parameterised queries prevent SQL injection, while output encoding protects against cross-site scripting attacks." },
@@ -793,7 +793,7 @@ export const posts: Post[] = [
     category: "Tips & Tricks",
     date: "Oct 25, 2026",
     readTime: "5 min read",
-    image: "/bak2.png",
+    image: "/alphafusion/Gemini_Generated_Image_aa14a190759af21e.jpeg",
     body: [
       { heading: "Readability First", text: "Code is read far more often than it is written. Clear naming, small focused functions and consistent formatting make it easier for any developer to understand and improve the codebase." },
       { heading: "Automated Testing", text: "Unit and integration tests for critical features catch regressions early. Running them automatically in a CI pipeline ensures every change is verified before release." },
@@ -809,7 +809,7 @@ export const posts: Post[] = [
     category: "Cloud & DevOps",
     date: "Oct 21, 2026",
     readTime: "5 min read",
-    image: "/cl3.png",
+    image: "/alphafusion/Gemini_Generated_Image_2a7fa970a666621a.jpeg",
     body: [
       { heading: "Understand Your Spending", text: "Detailed cost reports and resource tagging reveal exactly where your budget goes, making it easy to identify waste and prioritise savings." },
       { heading: "Right-Size Resources", text: "Many servers run far below capacity. Matching instance sizes to real usage can reduce costs significantly without affecting performance." },

@@ -24,6 +24,10 @@ export default function ServicesPage() {
         eyebrow="Services · What we do"
         title={<>Everything you need to launch, scale and <Highlight>stand out.</Highlight></>}
         description="From web and mobile apps to AI-powered solutions, cloud infrastructure, video and design, we provide end-to-end IT services to turn your ideas into scalable digital products."
+        image="/alphafusion/Gemini_Generated_Image_c094ec7b4c624645.jpeg"
+        imageAlt="Take what your business needs: SEO optimization, website design, website maintenance and custom development"
+        aspect="aspect-[16/9]"
+        imageClassName="object-cover"
         actions={
           <>
             <Button href="#offer">Browse services</Button>

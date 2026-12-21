@@ -42,11 +42,10 @@ export default function HomePage() {
         eyebrow="Full-stack IT solutions · Lahore → Worldwide"
         title={<>Transforming Ideas into <Highlight>Powerful Digital Solutions</Highlight></>}
         description="Alpha Fusion delivers innovative digital solutions through web development, mobile apps, AI integrations, backend systems, cloud deployment, video editing, WordPress, and graphic design, helping businesses grow, streamline operations, and build stronger digital experiences."
-        image="/home.png"
-        imageAlt="Alpha Fusion IT solutions: web, mobile, backend, WordPress, AI and cloud services"
-        illustration
-        aspect="aspect-[1672/941] lg:aspect-[5/4]"
-        imageClassName="object-contain p-6"
+        image="/alphafusion/Gemini_Generated_Image_7650307210f92917.jpeg"
+        imageAlt="Alpha Fusion — What We Do: branding, website design, graphic design, videos and graphics, and logo"
+        aspect="aspect-[16/9]"
+        imageClassName="object-cover"
         badge={
           <div className="flex items-end justify-between gap-3">
             <HeroBadge>
