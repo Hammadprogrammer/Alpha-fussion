@@ -65,9 +65,7 @@ export const site = {
   name: "Alpha Fusion",
   tagline: "Innovating Today, Building Tomorrow",
   email: "info@alphafusionltd.com",
-  phone: "+44 7367 066235",
-  address: "State Life Building, Lahore, Pakistan",
-  city: "Lahore, Pakistan",
+  city: "Pakistan",
 };
 
 export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };

@@ -24,6 +24,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.alphafusionltd.com"),
   title: {
     default: "Alpha Fusion | Innovating Today, Building Tomorrow",
     template: "%s | Alpha Fusion",

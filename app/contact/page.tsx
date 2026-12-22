@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Check, Headphones, Phone } from "lucide-react";
+import { Check, Headphones } from "lucide-react";
 import { site } from "@/lib/data";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
@@ -12,7 +12,10 @@ import { ContactForm } from "@/components/sections/ContactForm";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTABanner } from "@/components/sections/CTABanner";
 
-export const metadata: Metadata = { title: "Contact Us" };
+export const metadata: Metadata = {
+  title: "Contact Us",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
@@ -24,7 +27,6 @@ export default function ContactPage() {
         actions={
           <>
             <Button href={`mailto:${site.email}`}>Email us</Button>
-            <Button href={`tel:${site.phone.replace(/\s/g, "")}`} variant="outline" icon={<Phone className="size-3.5" />}>{site.phone}</Button>
           </>
         }
         aside={
@@ -34,7 +36,7 @@ export default function ContactPage() {
               <span className="grid size-11 place-items-center rounded-full bg-brand-500"><Headphones className="size-5" /></span>
               <span className="eyebrow text-white/50">Support</span>
             </div>
-            <h3 className="mt-5 text-2xl font-bold">24/7 support, <Highlight className="text-brand-300">human replies.</Highlight></h3>
+            <p className="mt-5 text-2xl font-bold">24/7 support, <Highlight className="text-brand-300">human replies.</Highlight></p>
             <ul className="mt-4 space-y-2 text-sm text-white/70">
               {["Reply within 24 hours", "Free 30-minute consultation", "Clients in 10+ countries"].map((t) => (
                 <li key={t} className="flex items-center gap-2"><Check className="size-3.5 text-brand-300" strokeWidth={3} /> {t}</li>
@@ -67,18 +69,9 @@ export default function ContactPage() {
         </Reveal>
       </Section>
 
-      <Section id="map" className="grid items-start gap-10 pt-0 lg:grid-cols-[0.9fr_1.3fr]">
+      <Section id="faq" className="grid items-start gap-10 pt-0 lg:grid-cols-[0.9fr_1.3fr]">
         <div>
           <SectionHeading index="02" eyebrow="FAQ" title={<>Good questions, <Highlight>clear answers.</Highlight></>} description="Here are some common questions. If you need more help, feel free to contact us." />
-          <Reveal delay={0.1} className="card mt-8 overflow-hidden p-2">
-            <iframe
-              title={`${site.name} location`}
-              src="https://www.google.com/maps?q=Lahore,Pakistan&output=embed"
-              className="h-56 w-full rounded-xl"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </Reveal>
         </div>
         <FAQ />
       </Section>

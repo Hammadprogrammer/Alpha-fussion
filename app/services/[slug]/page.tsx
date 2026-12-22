@@ -26,7 +26,10 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return s.meta ? { title: { absolute: s.meta.title }, description: s.meta.description } : { title: s.title, description: s.short };
+  const alternates = { canonical: `/services/${slug}` };
+  return s.meta
+    ? { title: { absolute: s.meta.title }, description: s.meta.description, alternates }
+    : { title: s.title, description: s.short, alternates };
 }
 
 export default function ServiceDetailPage({ params }: PageProps<"/services/[slug]">) {

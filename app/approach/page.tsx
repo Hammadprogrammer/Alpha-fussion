@@ -13,6 +13,7 @@ import { CTABanner } from "@/components/sections/CTABanner";
 export const metadata: Metadata = {
   title: { absolute: "Our Approach | How We Deliver Projects — Alpha Fusion" },
   description: "A six-stage process from discovery to launch: understand, plan, design, develop, test and launch. See what happens at each stage and what you receive.",
+  alternates: { canonical: "/approach" },
 };
 
 export default function ApproachPage() {

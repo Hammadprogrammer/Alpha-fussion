@@ -11,6 +11,7 @@ import { CTABanner } from "@/components/sections/CTABanner";
 export const metadata: Metadata = {
   title: { absolute: "Blog | Engineering, Product & Growth Notes — Alpha Fusion" },
   description: "Practical notes on web development, mobile apps, AI and growth from the Alpha Fusion team. What we learn while shipping, written for people who build.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage() {
@@ -24,6 +25,7 @@ export default function BlogPage() {
       />
 
       <Section id="articles" className="pt-4">
+        <h2 className="sr-only">Articles</h2>
         <BlogExplorer />
       </Section>
 

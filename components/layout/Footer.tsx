@@ -14,7 +14,7 @@ const quickLinks = [
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-base font-semibold text-white">{title}</h3>
+      <p className="text-base font-semibold text-white">{title}</p>
       <div className="mt-4 space-y-2.5 text-sm text-white/65">{children}</div>
     </div>
   );

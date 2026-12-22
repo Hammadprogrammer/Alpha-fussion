@@ -1,11 +1,9 @@
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail } from "lucide-react";
 import { site } from "@/lib/data";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 
 const items = [
   { icon: Mail, title: "Email us", value: site.email, note: "Best for project briefs and quotes", href: `mailto:${site.email}` },
-  { icon: Phone, title: "Call or WhatsApp", value: site.phone, note: "Mon – Fri, 9 AM – 8 PM (PKT)", href: `tel:${site.phone.replace(/\s/g, "")}` },
-  { icon: MapPin, title: "Visit the studio", value: site.address, note: "By appointment", href: "#map" },
   { icon: Clock, title: "Response time", value: "Within 24 hours", note: "Usually much faster", href: "#form" },
 ];
 

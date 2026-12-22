@@ -21,7 +21,7 @@ const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = getPost(slug);
-  return p ? { title: p.title, description: p.excerpt } : {};
+  return p ? { title: p.title, description: p.excerpt, alternates: { canonical: `/blog/${slug}` } } : {};
 }
 
 export default function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {

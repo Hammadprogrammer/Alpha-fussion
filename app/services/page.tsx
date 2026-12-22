@@ -14,7 +14,10 @@ import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { CheckList, FeatureGrid } from "@/components/sections/FeatureGrid";
 import { CTABanner } from "@/components/sections/CTABanner";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = {
+  title: "Services",
+  alternates: { canonical: "/services" },
+};
 
 export default function ServicesPage() {
   return (

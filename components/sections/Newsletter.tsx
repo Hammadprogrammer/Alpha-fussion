@@ -35,9 +35,9 @@ export function NewsletterCard() {
     <div className="card-dark relative overflow-hidden p-7">
       <div className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-brand-500/30 blur-3xl" />
       <p className="eyebrow text-white/50">Monthly notes</p>
-      <h3 className="mt-3 text-2xl font-bold leading-tight">
+      <p className="mt-3 text-2xl font-bold leading-tight">
         Useful Ideas, Once a Month. <span className="font-display text-brand-300">No Spam.</span>
-      </h3>
+      </p>
       <p className="mt-2 text-sm text-white/60">Engineering, product and growth notes straight from the team. One email a month, unsubscribe in a click.</p>
       <NewsletterInline className="mt-5" />
     </div>

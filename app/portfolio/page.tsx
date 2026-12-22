@@ -15,6 +15,7 @@ import { CTABanner } from "@/components/sections/CTABanner";
 export const metadata: Metadata = {
   title: { absolute: "Portfolio | Web, App & Design Projects - Alpha Fusion" },
   description: "Selected web development, mobile app, SEO and graphic design projects by Alpha Fusion. See what we built, how it was scoped, and request industry-relevant samples.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default function PortfolioPage() {

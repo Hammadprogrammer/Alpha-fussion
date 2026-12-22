@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Award, Headphones, Rocket, ShieldCheck } from "lucide-react";
@@ -34,12 +35,16 @@ const teamFacts = [
 
 const homeSteps = processSteps.map((s, i) => ({ ...s, text: ["Share Your Vision", "Build the Right Strategy", "Turn Ideas Into Reality", "Launch & Grow"][i] }));
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <>
       <PageHero
         large
-        eyebrow="Full-stack IT solutions · Lahore → Worldwide"
+        eyebrow="Full-stack IT solutions · Pakistan → Worldwide"
         title={<>Transforming Ideas into <Highlight>Powerful Digital Solutions</Highlight></>}
         description="Alpha Fusion delivers innovative digital solutions through web development, mobile apps, AI integrations, backend systems, cloud deployment, video editing, WordPress, and graphic design, helping businesses grow, streamline operations, and build stronger digital experiences."
         image="/alphafusion/Gemini_Generated_Image_7650307210f92917.jpeg"

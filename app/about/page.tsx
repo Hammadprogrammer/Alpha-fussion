@@ -11,7 +11,10 @@ import { CheckList, FeatureGrid } from "@/components/sections/FeatureGrid";
 import { TechTabs } from "@/components/sections/TechTabs";
 import { CTABanner } from "@/components/sections/CTABanner";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = {
+  title: "About Us",
+  alternates: { canonical: "/about" },
+};
 
 const highlights = ["End-to-end project ownership", "Transparent communication", "Agile & structured delivery", "Scalable, future-ready code"];
 
@@ -42,7 +45,7 @@ export default function AboutPage() {
             <div className="absolute inset-0 bg-linear-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white">
               <p className="eyebrow text-white/60">Our studio</p>
-              <p className="mt-2 max-w-md text-lg font-semibold leading-snug">Developers, designers and strategists working as one team, from Lahore to the world.</p>
+              <p className="mt-2 max-w-md text-lg font-semibold leading-snug">Developers, designers and strategists working as one team, from Pakistan to the world.</p>
             </div>
           </Reveal>
           <div className="grid gap-4">
@@ -68,7 +71,7 @@ export default function AboutPage() {
             <Image src="/alphafusion/Gemini_Generated_Image_a6d8eef7795fcdba.jpeg" alt="Who we are: We build brands that feel intentional, from identity to execution" fill sizes="(min-width:1024px) 580px, 100vw" className="object-cover" />
           </div>
           <p className="text-[0.95rem] leading-relaxed text-muted sm:text-base">
-            Alpha Fusion is a Lahore-based IT solutions company serving clients across the globe. Our multidisciplinary team of developers, designers and strategists works as an extension of your business, translating complex requirements into clean, intuitive and high-performing digital products.
+            Alpha Fusion is a Pakistan-based IT solutions company serving clients across the globe. Our multidisciplinary team of developers, designers and strategists works as an extension of your business, translating complex requirements into clean, intuitive and high-performing digital products.
           </p>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-muted sm:text-base">
             We follow proven engineering standards, communicate openly at every stage and keep every decision anchored to your goals.
@@ -125,8 +128,8 @@ export default function AboutPage() {
           </Reveal>
           <Reveal direction="right" className="card p-7 sm:p-9 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">
             <p className="eyebrow text-muted">Office</p>
-            <h3 className="mt-3 text-3xl font-bold text-ink">Local roots, <Highlight>global reach.</Highlight></h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">We work with clients worldwide and adapt to your time zone for meetings and communication. Our studio is in Lahore; our work is everywhere.</p>
+            <h2 className="mt-3 text-3xl font-bold text-ink">Local roots, <Highlight>global reach.</Highlight></h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">We work with clients worldwide and adapt to your time zone for meetings and communication. Our studio is in Pakistan; our work is everywhere.</p>
             <Button href="/contact" className="mt-7">Get in touch</Button>
           </Reveal>
         </div>
