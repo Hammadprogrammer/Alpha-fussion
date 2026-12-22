@@ -20,7 +20,7 @@ export function BlogExplorer() {
 
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const current = Math.min(page, pages);
-  const visible = filtered.slice((current - 1) * PER_PAGE, current * PER_PAGE);
+  const start = (current - 1) * PER_PAGE;
 
   const chip = (active: boolean) =>
     `shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${active ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-ink hover:border-brand-400"}`;
@@ -51,14 +51,18 @@ export function BlogExplorer() {
 
       <motion.div layout className="mt-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {visible.map((p, i) => (
-            <motion.div key={p.slug} layout initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0, transition: { delay: i * 0.05 } }} exit={{ opacity: 0, scale: 0.95 }}>
-              <BlogCard post={p} index={posts.indexOf(p)} />
-            </motion.div>
-          ))}
+          {/* Every post stays in the HTML so crawlers can reach those beyond page 1. */}
+          {filtered.map((p, i) => {
+            const onPage = i >= start && i < start + PER_PAGE;
+            return (
+              <motion.div key={p.slug} layout className={onPage ? undefined : "hidden"} initial={{ opacity: 0, y: 24 }} animate={onPage ? { opacity: 1, y: 0, transition: { delay: (i - start) * 0.05 } } : { opacity: 0, y: 24 }} exit={{ opacity: 0, scale: 0.95 }}>
+                <BlogCard post={p} index={posts.indexOf(p)} />
+              </motion.div>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
-      {visible.length === 0 && <p className="card mt-8 p-10 text-center text-muted">No articles found.</p>}
+      {filtered.length === 0 && <p className="card mt-8 p-10 text-center text-muted">No articles found.</p>}
 
       {pages > 1 && (
         <div className="mt-12 flex justify-center gap-2">

@@ -74,7 +74,7 @@ async function BlogPost({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
           {post.body.map(({ heading, text }, i) => (
             <Reveal key={heading} delay={i * 0.04} className={i > 0 ? "mt-10" : ""}>
               <h2 className="flex items-start gap-3 text-2xl font-bold text-ink">
-                <span className="mt-1 font-mono text-sm text-brand-600">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-1 font-mono text-sm text-brand-600">{String(i + 1).padStart(2, "0")}</span>{" "}
                 {heading}
               </h2>
               <p className="mt-3 sm:text-lg">{text}</p>
