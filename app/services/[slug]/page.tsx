@@ -112,7 +112,7 @@ async function ServiceDetail({ params }: Pick<PageProps<"/services/[slug]">, "pa
           <Reveal direction="right" delay={0.1} className="grid gap-4 sm:grid-cols-2">
             <div className="card-dark p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">
               <p className="eyebrow text-white/50">Built by engineers.</p>
-              <h3 className="mt-2 text-xl font-bold">Owned by <Highlight className="text-brand-300">you.</Highlight></h3>
+              <p className="mt-2 text-xl font-bold">Owned by <Highlight className="text-brand-300">you.</Highlight></p>
               <p className="mt-2 text-sm text-white/65">Clean, documented code and full repository access. No lock-in, ever.</p>
             </div>
             <div className="card-accent p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/20">

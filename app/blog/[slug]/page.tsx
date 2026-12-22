@@ -36,7 +36,10 @@ async function BlogPost({ params }: Pick<PageProps<"/blog/[slug]">, "params">) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-  const related = posts.filter((p) => p.slug !== post.slug && p.category === post.category).concat(posts.filter((p) => p.slug !== post.slug)).slice(0, 3);
+  const related = posts
+    .filter((p) => p.slug !== post.slug && p.category === post.category)
+    .concat(posts.filter((p) => p.slug !== post.slug && p.category !== post.category))
+    .slice(0, 3);
 
   return (
     <>

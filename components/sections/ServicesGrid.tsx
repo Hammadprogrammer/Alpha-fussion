@@ -49,7 +49,7 @@ function ServiceCard({ slug, title, short, duration, image, icon: Icon, highligh
             <p className="eyebrow !text-[0.65rem] text-brand-300">What&apos;s included</p>
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-500 text-white"><Icon className="size-4" /></span>
           </div>
-          <h3 className="relative mt-3 text-lg font-bold">{title}</h3>
+          <p className="relative mt-3 text-lg font-bold">{title}</p>
           <ul className="relative mt-3 flex-1 space-y-2 text-sm text-white/75">
             {highlights.map((h) => (
               <li key={h} className="flex gap-2.5"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-400" />{h}</li>
